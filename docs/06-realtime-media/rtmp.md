@@ -85,27 +85,52 @@ OBS описывает трансляцию: 1920×1080, 30 кадров в се
 - Ответ: `Unpublish.Success`
 - Затем: TCP закрывается
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as Сервер 203.0.113.10
+    P1->>P2: 1. TCP - 52630 → 1935 [SYN] Seq=0
+    P2->>P1: 2. TCP - 1935 → 52630 [SYN, ACK] Seq=0 Ack=1
+    P1->>P2: 3. TCP - 52630 → 1935 [ACK] Seq=1 Ack=1
+    P1->>P2: 4. RTMP - Handshake C0+C1, 2 сегмента
+    P2->>P1: 5. RTMP - Handshake S0+S1+S2, 3 сегмента
+    P1->>P2: 6. RTMP - Handshake C2, 2 сегмента
+    P1->>P2: 7. RTMP - Set Chunk Size 4096, connect('live')
+    P2->>P1: 8. RTMP - Window Ack Size, Set Peer Bandwidth, Set Chunk Size, _result()
+    P1->>P2: 9. RTMP - releaseStream(), FCPublish(), createStream()
+    P2->>P1: 10. RTMP - _result()
+    P1->>P2: 11. RTMP - publish('live_29481_xk3Qe7')
+    P2->>P1: 12. RTMP - onStatus('NetStream.Publish.Start')
+    P1->>P2: 13. RTMP - @setDataFrame(), Video Data, Audio Data
+    P1->>P2: 14. RTMP - Video Data, 21 сегмент
+    P1->>P2: 15. RTMP - FCUnpublish(), deleteStream()
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 16 пакетов; ниже приведены пакеты 1–15 (пакет 16 — завершающий пакет закрытия соединения).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 203.0.113.10 | TCP | 52630 → 1935 [SYN] Seq=0 | 66 B |
-| 2 | 0.017s | 203.0.113.10 | 192.168.1.10 | TCP | 1935 → 52630 [SYN, ACK] Seq=0 Ack=1 | 66 B |
-| 3 | 0.034s | 192.168.1.10 | 203.0.113.10 | TCP | 52630 → 1935 [ACK] Seq=1 Ack=1 | 60 B |
-| 4 | 0.034s | 192.168.1.10 | 203.0.113.10 | RTMP | Handshake C0+C1, 2 сегмента | 1.6 KB |
-| 5 | 0.052s | 203.0.113.10 | 192.168.1.10 | RTMP | Handshake S0+S1+S2, 3 сегмента | 3.2 KB |
-| 6 | 0.070s | 192.168.1.10 | 203.0.113.10 | RTMP | Handshake C2, 2 сегмента | 1.6 KB |
-| 7 | 0.071s | 192.168.1.10 | 203.0.113.10 | RTMP | Set Chunk Size 4096; connect('live') | 257 B |
-| 8 | 0.089s | 203.0.113.10 | 192.168.1.10 | RTMP | Window Ack Size; Set Peer Bandwidth; Set Chunk Size; _result() | 305 B |
-| 9 | 0.107s | 192.168.1.10 | 203.0.113.10 | RTMP | releaseStream(); FCPublish(); createStream() | 203 B |
-| 10 | 0.125s | 203.0.113.10 | 192.168.1.10 | RTMP | _result() | 95 B |
-| 11 | 0.143s | 192.168.1.10 | 203.0.113.10 | RTMP | publish('live_29481_xk3Qe7') | 113 B |
-| 12 | 0.161s | 203.0.113.10 | 192.168.1.10 | RTMP | onStatus('NetStream.Publish.Start') | 171 B |
-| 13 | 0.179s | 192.168.1.10 | 203.0.113.10 | RTMP | @setDataFrame(); Video Data; Audio Data | 500 B |
-| 14 | 0.180s | 192.168.1.10 | 203.0.113.10 | RTMP | Video Data, 21 сегмент | 30.4 KB |
-| 15 | 1834.620s | 192.168.1.10 | 203.0.113.10 | RTMP | FCUnpublish(); deleteStream() | 156 B |
+| 1 | 0.000s | `192.168.1.10` | `203.0.113.10` | TCP | 52630 → 1935 [SYN] Seq=0 | 66 B |
+| 2 | 0.017s | `203.0.113.10` | `192.168.1.10` | TCP | 1935 → 52630 [SYN, ACK] Seq=0 Ack=1 | 66 B |
+| 3 | 0.034s | `192.168.1.10` | `203.0.113.10` | TCP | 52630 → 1935 [ACK] Seq=1 Ack=1 | 60 B |
+| 4 | 0.034s | `192.168.1.10` | `203.0.113.10` | RTMP | Handshake C0+C1, 2 сегмента | 1.6 KB |
+| 5 | 0.052s | `203.0.113.10` | `192.168.1.10` | RTMP | Handshake S0+S1+S2, 3 сегмента | 3.2 KB |
+| 6 | 0.070s | `192.168.1.10` | `203.0.113.10` | RTMP | Handshake C2, 2 сегмента | 1.6 KB |
+| 7 | 0.071s | `192.168.1.10` | `203.0.113.10` | RTMP | Set Chunk Size 4096; connect('live') | 257 B |
+| 8 | 0.089s | `203.0.113.10` | `192.168.1.10` | RTMP | Window Ack Size; Set Peer Bandwidth; Set Chunk Size; _result() | 305 B |
+| 9 | 0.107s | `192.168.1.10` | `203.0.113.10` | RTMP | releaseStream(); FCPublish(); createStream() | 203 B |
+| 10 | 0.125s | `203.0.113.10` | `192.168.1.10` | RTMP | _result() | 95 B |
+| 11 | 0.143s | `192.168.1.10` | `203.0.113.10` | RTMP | publish('live_29481_xk3Qe7') | 113 B |
+| 12 | 0.161s | `203.0.113.10` | `192.168.1.10` | RTMP | onStatus('NetStream.Publish.Start') | 171 B |
+| 13 | 0.179s | `192.168.1.10` | `203.0.113.10` | RTMP | @setDataFrame(); Video Data; Audio Data | 500 B |
+| 14 | 0.180s | `192.168.1.10` | `203.0.113.10` | RTMP | Video Data, 21 сегмент | 30.4 KB |
+| 15 | 1834.620s | `192.168.1.10` | `203.0.113.10` | RTMP | FCUnpublish(); deleteStream() | 156 B |
 
 ## Связанные протоколы
 

@@ -1,33 +1,33 @@
 # RTSP
-*Real Time Streaming Protocol*
+*Потоковый протокол реального времени (Real Time Streaming Protocol)*
 
 > Раздел: Звонки и видео
 
 ## Суть
-RTSP is how video players, recorders and security apps get live video from IP cameras. It works like a remote control: the player asks what the camera offers, sets up a stream, and says PLAY and later TEARDOWN, in text messages much like HTTP. The video itself flows separately as RTP.
+RTSP — способ, которым плееры, рекордеры и приложения видеонаблюдения получают живое видео с IP-камер. Работает как пульт дистанционного управления: плеер спрашивает, что умеет камера, настраивает поток и нажимает PLAY, а позже TEARDOWN — текстовыми сообщениями, похожими на HTTP. Само видео идёт отдельно, по RTP.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Port | TCP 554 |
-| Controls | SETUP, PLAY, TEARDOWN |
-| Video | RTP, described by SDP |
-| Codec in example | H.264 |
-| Defined in | RFC 2326 (2.0: RFC 7826) |
+| Уровень | Прикладной (7) |
+| Порт | TCP 554 |
+| Команды | SETUP, PLAY, TEARDOWN |
+| Видео | RTP, описывается через SDP |
+| Кодек в примере | H.264 |
+| Описан в | RFC 2326 (версия 2.0: RFC 7826) |
 
 ## Как это работает (шаги)
-1. **What can you do?** — OPTIONS over a TCP connection
-2. **Describe the stream** — SDP says what the video is
-3. **Set up** — Agree on ports for the video
-4. **Play** — The remote control's PLAY button
-5. **Video arrives** — A key frame in RTP packets
-6. **Stop** — TEARDOWN ends the session
+1. **Что умеет камера?** — OPTIONS по TCP-соединению
+2. **Описание потока** — SDP сообщает, что за видео
+3. **Настройка** — Договариваемся о портах для видео
+4. **Воспроизведение** — Кнопка PLAY на «пульте»
+5. **Приходит видео** — Ключевой кадр в RTP-пакетах
+6. **Остановка** — TEARDOWN завершает сеанс
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [UDP](../02-transport-network/udp.md) — User Datagram Protocol
-- [HTTP](../01-web/http.md) — Hypertext Transfer Protocol
-- [SIP](sip.md) — Session Initiation Protocol
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [UDP](../02-transport-network/udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
+- [HTTP](../01-web/http.md) — Протокол передачи гипертекста (Hypertext Transfer Protocol)
+- [SIP](sip.md) — Протокол инициирования сеансов (Session Initiation Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

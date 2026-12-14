@@ -1,32 +1,32 @@
 # WebSocket
-*The WebSocket Protocol*
+*Протокол WebSocket*
 
 > Раздел: Веб и прокси
 
 ## Суть
-A WebSocket keeps one connection open between a web page and a server, so either side can send a message at any moment: chat, live scores, games, shared documents. It starts as an ordinary HTTP request asking to upgrade; after that, messages travel in small frames with a header of just a few bytes.
+WebSocket держит одно соединение открытым между веб-страницей и сервером, так что любая сторона может отправить сообщение в любой момент: чат, счёт матча, игры, совместные документы. Начинается как обычный HTTP-запрос с просьбой перейти на другой протокол, после чего сообщения идут небольшими кадрами с заголовком в несколько байт.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Ports | 80 (ws://), 443 (wss://) |
-| Starts as | An HTTP request (Upgrade) |
-| Then | Frames both ways, any time |
-| Frame header | 2-14 bytes |
-| Defined in | RFC 6455 |
+| Уровень | Прикладной (7) |
+| Порты | 80 (ws://), 443 (wss://) |
+| Начинается как | HTTP-запрос (Upgrade) |
+| Затем | Кадры в обе стороны в любой момент |
+| Заголовок кадра | 2–14 байт |
+| Описан в | RFC 6455 |
 
 ## Как это работает (шаги)
-1. **TCP connection** — TCP to the server, as for HTTP
-2. **Ask to upgrade** — An HTTP request with Upgrade: websocket
-3. **Switch protocols** — 101: from now on, WebSocket
-4. **Live updates** — Small frames, from either side
-5. **Keeping it alive** — Ping and pong
-6. **Closing** — A close frame each way
+1. **TCP-соединение** — TCP до сервера, как для HTTP
+2. **Просьба о переходе** — HTTP-запрос с Upgrade: websocket
+3. **Смена протокола** — Ответ 101: дальше работает WebSocket
+4. **Живые обновления** — Небольшие кадры от любой стороны
+5. **Поддержание связи** — Ping и pong
+6. **Закрытие** — Каждая сторона шлёт кадр закрытия
 
 ## Связано с
-- [HTTP](http.md) — Hypertext Transfer Protocol
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
+- [HTTP](http.md) — Протокол передачи гипертекста (Hypertext Transfer Protocol)
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

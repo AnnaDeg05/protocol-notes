@@ -1,34 +1,34 @@
 # UDP
-*User Datagram Protocol*
+*Протокол пользовательских датаграмм (User Datagram Protocol)*
 
 > Раздел: Транспорт и сеть
 
 ## Суть
-UDP sends data in independent packets called datagrams, with no connection, no acknowledgements and no resends. That keeps it fast and light: right for voice, video, games and DNS, where a late answer is worse than a missing one.
+UDP отправляет данные независимыми пакетами — датаграммами — без соединения, подтверждений и повторных отправок. Поэтому он быстрый и лёгкий: подходит для голоса, видео, игр и DNS, где запоздавший ответ хуже потерянного.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Transport (Layer 4) |
-| Connection | None |
-| Reliability | None (no ACKs, no resends) |
-| Ordering | Not guaranteed |
-| Header | 8 bytes |
-| Defined in | RFC 768 |
+| Уровень | Транспортный (4) |
+| Соединение | Нет |
+| Надёжность | Нет (без ACK и повторов) |
+| Порядок | Не гарантирован |
+| Заголовок | 8 байт |
+| Описан в | RFC 768 |
 
 ## Как это работает (шаги)
-1. **Send right away** — No handshake, data goes first
-2. **A stream of datagrams** — One every 20 ms, each on its own
-3. **Lost on the way** — Nobody resends it
-4. **Replies come back** — The other voice comes back
-5. **The app decides** — Reliability is up to the app
+1. **Отправка сразу** — Без рукопожатия, данные идут первыми
+2. **Поток датаграмм** — Одна каждые 20 мс, каждая сама по себе
+3. **Потеря в пути** — Никто не отправляет заново
+4. **Приходят ответы** — Возвращается голос собеседника
+5. **Решает приложение** — Надёжность — дело самой программы
 
 ## Связано с
-- [IP](ip.md) — Internet Protocol
-- [TCP](tcp.md) — Transmission Control Protocol
-- [QUIC](quic.md) — HTTP/3 over QUIC
-- [DNS](../03-naming-config/dns.md) — Domain Name System
-- [SIP](../06-realtime-media/sip.md) — Session Initiation Protocol
-- [WebRTC](../06-realtime-media/webrtc.md) — Web Real-Time Communication
+- [IP](ip.md) — Интернет-протокол (Internet Protocol)
+- [TCP](tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [QUIC](quic.md) — HTTP/3 поверх QUIC
+- [DNS](../03-naming-config/dns.md) — Система доменных имён (Domain Name System)
+- [SIP](../06-realtime-media/sip.md) — Протокол инициирования сеансов (Session Initiation Protocol)
+- [WebRTC](../06-realtime-media/webrtc.md) — Связь в реальном времени для браузеров (Web Real-Time Communication)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

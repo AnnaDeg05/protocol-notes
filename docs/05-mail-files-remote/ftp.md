@@ -1,33 +1,33 @@
 # FTP
-*File Transfer Protocol*
+*Протокол передачи файлов (File Transfer Protocol)*
 
 > Раздел: Почта, файлы, удалённый доступ
 
 ## Суть
-FTP moves files between a client and a server. It is unusual in using two TCP connections: one for commands and replies, and a fresh one for each file or listing. It dates from the early 1970s and sends everything, passwords included, as plain text.
+FTP передаёт файлы между клиентом и сервером. Необычно то, что он использует два TCP-соединения: одно для команд и ответов и новое для каждого файла или списка. Он появился в начале 1970-х и передаёт всё, включая пароли, открытым текстом.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Ports | 21 control, data varies |
-| Connections | Control + one per transfer |
-| Encryption | None (plain text) |
-| Safer options | SFTP, or FTPS (FTP + TLS) |
-| Defined in | RFC 959 |
+| Уровень | Прикладной (7) |
+| Порты | 21 управляющий, данные — по-разному |
+| Соединения | Управляющее + по одному на передачу |
+| Шифрование | Нет (открытый текст) |
+| Безопаснее | SFTP или FTPS (FTP + TLS) |
+| Описан в | RFC 959 |
 
 ## Как это работает (шаги)
-1. **Control connection** — Port 21, plain text
-2. **Log in** — USER and PASS, readable by anyone
-3. **Passive mode** — The server names a data port
-4. **Data connection** — A second TCP connection
-5. **The file arrives** — Closing the connection ends it
-6. **Quit** — Close the control connection
+1. **Управляющее соединение** — Порт 21, открытый текст
+2. **Вход** — USER и PASS, видны любому
+3. **Пассивный режим** — Сервер называет порт данных
+4. **Соединение для данных** — Второе TCP-соединение
+5. **Файл приходит** — Закрытие соединения завершает передачу
+6. **Выход** — Закрытие управляющего соединения
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [SSH](ssh.md) — Secure Shell
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [SMB](smb.md) — Server Message Block (SMB 3)
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [SSH](ssh.md) — Защищённая оболочка (Secure Shell)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [SMB](smb.md) — Блок серверных сообщений (Server Message Block, SMB 3)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

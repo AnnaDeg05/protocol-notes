@@ -1,32 +1,32 @@
 # RTMP
-*Real-Time Messaging Protocol*
+*Протокол обмена сообщениями в реальном времени (Real-Time Messaging Protocol)*
 
 > Раздел: Звонки и видео
 
 ## Суть
-RTMP is how most streamers send live video to a platform: OBS and other apps push it to an ingest server, which turns it into streams for viewers. Made for Flash, it outlived Flash as the way to upload. Everything shares one TCP connection: commands, audio and video, cut into chunks.
+RTMP — способ, которым большинство стримеров отправляют живое видео на платформу: OBS и другие программы передают его на сервер приёма, а тот превращает его в потоки для зрителей. Создан для Flash и пережил его как способ загрузки. Всё идёт по одному TCP-соединению: команды, аудио и видео, нарезанные на фрагменты.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Port | TCP 1935 |
-| Carries | H.264 video, AAC audio |
-| Commands | Encoded in AMF0 |
-| Secure version | RTMPS, over TLS |
-| Defined in | Adobe specification (2012) |
+| Уровень | Прикладной (7) |
+| Порт | TCP 1935 |
+| Что передаёт | Видео H.264, аудио AAC |
+| Команды | Кодируются в AMF0 |
+| Защищённая версия | RTMPS, поверх TLS |
+| Описан в | Спецификация Adobe (2012) |
 
 ## Как это работает (шаги)
-1. **Handshake** — TCP, then RTMP's own
-2. **Connect** — To the server's live app
-3. **Make a stream** — createStream returns stream 1
-4. **Publish** — The stream key goes live
-5. **Video and sound** — Metadata, settings, then frames
-6. **Stop streaming** — FCUnpublish and deleteStream
+1. **Рукопожатие** — Сначала TCP, затем собственное рукопожатие RTMP
+2. **Подключение** — К приложению трансляции на сервере
+3. **Создание потока** — createStream возвращает поток 1
+4. **Публикация** — Ключ потока запускает эфир
+5. **Видео и звук** — Метаданные, настройки, затем кадры
+6. **Остановка трансляции** — FCUnpublish и deleteStream
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [RTSP](rtsp.md) — Real Time Streaming Protocol
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [RTSP](rtsp.md) — Потоковый протокол реального времени (Real Time Streaming Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

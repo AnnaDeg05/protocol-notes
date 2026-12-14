@@ -1,34 +1,34 @@
 # HTTP
-*Hypertext Transfer Protocol*
+*Протокол передачи гипертекста (Hypertext Transfer Protocol)*
 
 > Раздел: Веб и прокси
 
 ## Суть
-HTTP is the protocol of the web: a client asks for a resource, such as an HTML page, and the server answers with a status code, headers and usually a body. Every exchange is one request and one response, written as readable text in HTTP/1.1.
+HTTP — протокол веба: клиент запрашивает ресурс, например HTML-страницу, а сервер отвечает кодом состояния, заголовками и, как правило, телом ответа. Каждый обмен — это один запрос и один ответ; в HTTP/1.1 они записываются обычным читаемым текстом.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Default port | 80 (HTTPS: 443) |
-| Transport | TCP |
-| Data format | Text (headers + optional body) |
-| Common methods | GET, POST, PUT, DELETE, HEAD |
-| Defined in | RFC 9110, RFC 9112 |
+| Уровень | Прикладной (7) |
+| Порт по умолчанию | 80 (HTTPS: 443) |
+| Транспорт | TCP |
+| Формат данных | Текст (заголовки + необязательное тело) |
+| Основные методы | GET, POST, PUT, DELETE, HEAD |
+| Описан в | RFC 9110, RFC 9112 |
 
 ## Как это работает (шаги)
-1. **Client request** — Browser prepares the request
-2. **DNS resolution** — Finds the server's IP address
-3. **TCP connection** — Establishes a reliable link
-4. **HTTP exchange** — Request and response messages
-5. **Page rendering** — Browser displays the content
+1. **Запрос клиента** — Браузер готовит запрос
+2. **Разрешение DNS** — Узнаём IP-адрес сервера
+3. **TCP-соединение** — Устанавливается надёжный канал
+4. **Обмен HTTP** — Сообщения запроса и ответа
+5. **Отрисовка страницы** — Браузер показывает содержимое
 
 ## Связано с
-- [DNS](../03-naming-config/dns.md) — Domain Name System
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [HTTPS](https.md) — HTTP Secure
-- [WebSocket](websocket.md) — The WebSocket Protocol
-- [HTTP Proxy](http-proxy.md) — Forward proxy, and CONNECT for HTTPS
-- [QUIC](../02-transport-network/quic.md) — HTTP/3 over QUIC
+- [DNS](../03-naming-config/dns.md) — Система доменных имён (Domain Name System)
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [HTTPS](https.md) — Защищённый HTTP (HTTP Secure)
+- [WebSocket](websocket.md) — Протокол WebSocket
+- [HTTP-прокси](http-proxy.md) — Прямой прокси и CONNECT для HTTPS
+- [QUIC](../02-transport-network/quic.md) — HTTP/3 поверх QUIC
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

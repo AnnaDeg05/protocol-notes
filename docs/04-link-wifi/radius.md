@@ -1,35 +1,35 @@
 # RADIUS
-*RADIUS and 802.1X (Enterprise Wi-Fi)*
+*RADIUS и 802.1X (корпоративный Wi-Fi)*
 
 > Раздел: Канальный уровень и Wi-Fi
 
 ## Суть
-Offices, universities and eduroam use WPA2- or WPA3-Enterprise instead of one shared password: each person or device logs in with its own account or certificate, checked by a RADIUS server. The access point knows no passwords. It passes the login, a series of EAP messages, between the laptop and the server, and lets the laptop in only when the server says yes.
+Дома у всех один пароль от Wi-Fi. Офисы, университеты и eduroam используют WPA2- или WPA3-Enterprise: каждый человек или устройство входит со своей учётной записью или сертификатом, и проверяет их RADIUS-сервер. Точка доступа паролей не знает. Она передаёт вход — серию сообщений EAP — между ноутбуком и сервером и пускает ноутбук, только если сервер сказал «да».
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Data Link (Layer 2) |
-| Standard | IEEE 802.1X |
-| Login | EAP (here EAP-TLS) |
-| Checked by | RADIUS, UDP 1812 |
-| Keys | Different for every login |
-| Defined in | RFC 2865, 3579, 5216 |
+| Уровень | Канальный (2) |
+| Стандарт | IEEE 802.1X |
+| Вход | EAP (здесь EAP-TLS) |
+| Кто проверяет | RADIUS, UDP 1812 |
+| Ключи | Свои для каждого входа |
+| Описан в | RFC 2865, 3579, 5216 |
 
 ## Как это работает (шаги)
-1. **Who are you?** — The access point asks for an identity
-2. **Ask RADIUS** — The login goes to the server
-3. **TLS inside EAP** — The server proves who it is
-4. **Laptop's proof** — Its own certificate
-5. **Handshake done** — Nothing more to send
-6. **Access-Accept** — And a key for the access point
-7. **4-way handshake** — As at home, from a different key
-8. **Why enterprise** — One account per person
+1. **Кто вы?** — Точка доступа запрашивает идентификатор
+2. **Запрос к RADIUS** — Вход уходит на сервер
+3. **TLS внутри EAP** — Сервер доказывает, кто он
+4. **Доказательство ноутбука** — Его собственный сертификат
+5. **Рукопожатие завершено** — Больше слать нечего
+6. **Access-Accept** — И ключ для точки доступа
+7. **4-стороннее рукопожатие** — Как дома, но с другим ключом
+8. **Зачем нужен Enterprise** — Одна учётная запись на человека
 
 ## Связано с
-- [Wi-Fi](wifi.md) — Wi-Fi (802.11) with WPA2
-- [WPA3](wpa3.md) — Wi-Fi Protected Access 3
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [UDP](../02-transport-network/udp.md) — User Datagram Protocol
+- [Wi-Fi](wifi.md) — Wi-Fi (802.11) с WPA2
+- [WPA3](wpa3.md) — Защищённый доступ Wi-Fi 3 (Wi-Fi Protected Access 3)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [UDP](../02-transport-network/udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

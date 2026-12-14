@@ -1,33 +1,33 @@
-# Reverse Proxy
-*TLS (SSL) offloading*
+# Обратный прокси
+*Разгрузка TLS (SSL offloading)*
 
 > Раздел: Веб и прокси
 
 ## Суть
-A reverse proxy stands in front of a website's servers: visitors connect to it, and it passes their requests on to an app server behind it. It can spread the load over many servers, keep copies of pages and turn away attacks. Often it also does the TLS work, decrypting HTTPS at the edge so the servers behind it speak plain HTTP (TLS offloading).
+Обратный прокси стоит перед серверами сайта: посетители подключаются к нему, а он передаёт их запросы на сервер приложения за ним. Он может распределять нагрузку между многими серверами, хранить копии страниц и отсекать атаки. Часто он же выполняет работу TLS: расшифровывает HTTPS на границе, так что серверы за ним говорят по обычному HTTP. Это и есть разгрузка SSL (или TLS).
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Visitors reach | The proxy, never the app |
-| TLS ends | At the proxy (offloading) |
-| Inside | Plain HTTP (or TLS again) |
-| Adds | X-Forwarded-For, -Proto |
-| Examples | nginx, HAProxy, cloud load balancers |
+| Уровень | Прикладной (7) |
+| Посетители попадают на | Прокси, но не на приложение |
+| TLS заканчивается | На прокси (разгрузка) |
+| Внутри | Обычный HTTP (или снова TLS) |
+| Добавляет | X-Forwarded-For, -Proto |
+| Примеры | nginx, HAProxy, облачные балансировщики |
 
 ## Как это работает (шаги)
-1. **The front door** — The proxy holds the certificate
-2. **TLS ends here** — Offloading: the proxy does the TLS work
-3. **In the clear** — Passed on to the app server
-4. **The app answers** — In plain HTTP too
-5. **Encrypted again** — An ordinary HTTPS answer
-6. **Three options** — Offload, re-encrypt or pass through
+1. **Парадная дверь** — Сертификат хранится на прокси
+2. **Здесь заканчивается TLS** — Разгрузка: прокси делает работу TLS
+3. **Открытым текстом** — Передаётся на сервер приложения
+4. **Приложение отвечает** — Тоже обычным HTTP
+5. **Снова зашифровано** — Обычный HTTPS-ответ
+6. **Три варианта** — Разгрузка, повторное шифрование или сквозная передача
 
 ## Связано с
-- [HTTPS](https.md) — HTTP Secure
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [HTTP](http.md) — Hypertext Transfer Protocol
-- [HTTP Proxy](http-proxy.md) — Forward proxy, and CONNECT for HTTPS
+- [HTTPS](https.md) — Защищённый HTTP (HTTP Secure)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [HTTP](http.md) — Протокол передачи гипертекста (Hypertext Transfer Protocol)
+- [HTTP-прокси](http-proxy.md) — Прямой прокси и CONNECT для HTTPS
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

@@ -1,33 +1,33 @@
 # IPv6
-*IPv6: SLAAC and neighbour discovery*
+*IPv6: SLAAC и обнаружение соседей*
 
 > Раздел: Транспорт и сеть
 
 ## Суть
-IPv6 addresses are 128 bits long. A device can usually set itself up with no DHCP server: it makes a link-local address, asks for a router, and builds its global address from the prefix the router advertises (SLAAC). Neighbour discovery, part of ICMPv6, finds MAC addresses and does the work ARP does for IPv4.
+Адреса IPv6 имеют длину 128 бит. Устройство обычно может настроиться без DHCP-сервера: создаёт локальный адрес канала, ищет роутер и строит глобальный адрес из префикса, который тот объявляет (SLAAC). Обнаружение соседей — часть ICMPv6 — находит MAC-адреса и выполняет работу, которую в IPv4 делает ARP.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Network (Layer 3) |
-| Address | 128 bits |
-| Addressing | SLAAC: no server needed |
-| Replaces ARP | Neighbour discovery |
-| DHCPv6 | Optional |
-| Defined in | RFC 8200, 4861, 4862 |
+| Уровень | Сетевой (3) |
+| Адрес | 128 бит |
+| Назначение адресов | SLAAC: сервер не нужен |
+| Заменяет ARP | Обнаружение соседей |
+| DHCPv6 | Необязателен |
+| Описан в | RFC 8200, 4861, 4862 |
 
 ## Как это работает (шаги)
-1. **Link-local first** — Made by the laptop itself
-2. **Any routers?** — A Router Solicitation
-3. **Router answers** — Prefix, MTU and DNS in one message
-4. **A global address** — Prefix + interface ID
-5. **Neighbour lookup** — Who has this address? (ARP's job)
-6. **Ready, no DHCP** — And no NAT either
+1. **Сначала локальный адрес** — Ноутбук создаёт его сам
+2. **Есть ли роутеры?** — Router Solicitation
+3. **Роутер отвечает** — Префикс, MTU и DNS в одном сообщении
+4. **Глобальный адрес** — Префикс + идентификатор интерфейса
+5. **Поиск соседа** — У кого этот адрес? (работа ARP)
+6. **Готово без DHCP** — И без NAT
 
 ## Связано с
-- [IP](ip.md) — Internet Protocol
-- [ICMP](icmp.md) — Internet Control Message Protocol
-- [DHCP](../03-naming-config/dhcp.md) — Dynamic Host Configuration Protocol
-- [Ethernet](../04-link-wifi/ethernet.md) — Ethernet and Switches
+- [IP](ip.md) — Интернет-протокол (Internet Protocol)
+- [ICMP](icmp.md) — Протокол контрольных сообщений (Internet Control Message Protocol)
+- [DHCP](../03-naming-config/dhcp.md) — Протокол динамической настройки узла (Dynamic Host Configuration Protocol)
+- [Ethernet](../04-link-wifi/ethernet.md) — Ethernet и коммутаторы
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

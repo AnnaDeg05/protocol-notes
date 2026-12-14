@@ -1,33 +1,33 @@
 # SSH
-*Secure Shell*
+*Защищённая оболочка (Secure Shell)*
 
 > Раздел: Почта, файлы, удалённый доступ
 
 ## Суть
-SSH gives you an encrypted, authenticated connection to another computer, to run commands on it, copy files (SFTP, scp) or carry other connections. The server proves who it is with a host key; you prove who you are with a key pair or a password.
+SSH даёт зашифрованное аутентифицированное соединение с другим компьютером: выполнять на нём команды, копировать файлы (SFTP, scp) или передавать другие соединения. Сервер доказывает, кто он, с помощью ключа хоста; вы доказываете, кто вы, парой ключей или паролем.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Port | 22 |
-| Transport | TCP |
-| Server proves | Host key (known_hosts) |
-| You prove | Key pair or password |
-| Defined in | RFC 4251-4254 |
+| Уровень | Прикладной (7) |
+| Порт | 22 |
+| Транспорт | TCP |
+| Сервер доказывает | Ключом хоста (known_hosts) |
+| Вы доказываете | Парой ключей или паролем |
+| Описан в | RFC 4251–4254 |
 
 ## Как это работает (шаги)
-1. **Say hello** — Versions, in plain text
-2. **Agree on algorithms** — KEXINIT lists, first match wins
-3. **Key exchange** — Shared keys, and a host key check
-4. **Log in with a key** — Sign, don't send a secret
-5. **Open a session** — Channels inside one connection
-6. **Type a command** — Every key is a packet
+1. **Приветствие** — Версии открытым текстом
+2. **Выбор алгоритмов** — Списки KEXINIT, побеждает первое совпадение
+3. **Обмен ключами** — Общие ключи и проверка ключа хоста
+4. **Вход по ключу** — Подписываем, а не отправляем секрет
+5. **Открытие сеанса** — Каналы внутри одного соединения
+6. **Ввод команды** — Каждая клавиша — пакет
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [FTP](ftp.md) — File Transfer Protocol
-- [SOCKS5](../07-security-tunnels/socks5.md) — Socket Secure, version 5
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [FTP](ftp.md) — Протокол передачи файлов (File Transfer Protocol)
+- [SOCKS5](../07-security-tunnels/socks5.md) — Socket Secure, версия 5
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

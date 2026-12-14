@@ -1,34 +1,34 @@
 # WireGuard
-*A modern VPN*
+*Современный VPN*
 
 > Раздел: Шифрование и туннели
 
 ## Суть
-A VPN carries your traffic inside an encrypted tunnel to a VPN server, which sends it on to the internet. On a cafe's Wi-Fi, others see only encrypted packets going to the VPN server; websites see the VPN server's address instead of yours. WireGuard is a modern VPN: a small amount of code, one fixed set of modern algorithms and a handshake of two messages.
+VPN передаёт ваш трафик внутри зашифрованного туннеля на VPN-сервер, а тот отправляет его в интернет. В Wi-Fi кафе другие видят только зашифрованные пакеты, идущие на VPN-сервер; сайты видят адрес VPN-сервера вместо вашего. WireGuard — современный VPN: мало кода, один фиксированный набор современных алгоритмов и рукопожатие из двух сообщений.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Network (Layer 3) |
-| Transport | UDP (51820 by default) |
-| Handshake | 2 messages, 1 round trip |
-| Crypto | Curve25519, ChaCha20-Poly1305 |
-| Identity | Public keys, like SSH |
-| Defined in | The WireGuard whitepaper |
+| Уровень | Сетевой (3) |
+| Транспорт | UDP (по умолчанию 51820) |
+| Рукопожатие | 2 сообщения, 1 обмен туда-обратно |
+| Криптография | Curve25519, ChaCha20-Poly1305 |
+| Идентификация | Публичные ключи, как в SSH |
+| Описан в | Научная статья WireGuard (whitepaper) |
 
 ## Как это работает (шаги)
-1. **Set up once** — Keys, not passwords
-2. **Handshake** — Two messages, one round trip
-3. **Into the tunnel** — A packet inside a packet
-4. **Out to the web** — Decrypted, then sent on
-5. **The way back** — Sealed again, for the laptop
-6. **Keeping it open** — A keepalive, and new keys
+1. **Настройка один раз** — Ключи, а не пароли
+2. **Рукопожатие** — Два сообщения, один обмен
+3. **В туннель** — Пакет внутри пакета
+4. **Выход в веб** — Расшифровывается и отправляется дальше
+5. **Дорога назад** — Снова запечатывается для ноутбука
+6. **Поддержание туннеля** — Keepalive и новые ключи
 
 ## Связано с
-- [UDP](../02-transport-network/udp.md) — User Datagram Protocol
-- [IP](../02-transport-network/ip.md) — Internet Protocol
-- [IPsec](ipsec.md) — IP Security
-- [SSH](../05-mail-files-remote/ssh.md) — Secure Shell
-- [SOCKS5](socks5.md) — Socket Secure, version 5
+- [UDP](../02-transport-network/udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
+- [IP](../02-transport-network/ip.md) — Интернет-протокол (Internet Protocol)
+- [IPsec](ipsec.md) — Защита IP (IP Security)
+- [SSH](../05-mail-files-remote/ssh.md) — Защищённая оболочка (Secure Shell)
+- [SOCKS5](socks5.md) — Socket Secure, версия 5
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

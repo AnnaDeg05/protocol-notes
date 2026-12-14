@@ -1,33 +1,33 @@
 # Wi-Fi
-*Wi-Fi (802.11) with WPA2*
+*Wi-Fi (802.11) с WPA2*
 
 > Раздел: Канальный уровень и Wi-Fi
 
 ## Суть
-Wi-Fi carries a network over radio. Before a device can send anything, it has to find the network, join it and prove it knows the password. With WPA2-Personal that proof is the 4-way handshake: four short messages that turn the password into fresh encryption keys, without the password ever going over the air.
+Wi-Fi передаёт сеть по радио. Прежде чем отправить хоть что-то, устройство должно найти сеть, подключиться и доказать, что знает пароль. В WPA2-Personal это доказательство — 4-стороннее рукопожатие: четыре коротких сообщения, которые превращают пароль в новые ключи шифрования, причём сам пароль по воздуху не передаётся.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Data Link (Layer 2) |
-| Standard | IEEE 802.11 |
-| Security | WPA2: CCMP (AES) |
-| Joining | Probe, authenticate, associate |
-| Keys from | The 4-way handshake |
-| Defined in | IEEE 802.11-2020 |
+| Уровень | Канальный (2) |
+| Стандарт | IEEE 802.11 |
+| Защита | WPA2: CCMP (AES) |
+| Подключение | Probe, аутентификация, ассоциация |
+| Ключи берутся из | 4-стороннего рукопожатия |
+| Описан в | IEEE 802.11-2020 |
 
 ## Как это работает (шаги)
-1. **Find the network** — A beacon, then a probe
-2. **Join the network** — Two formalities: hello, then join
-3. **Messages 1 and 2** — The 4-way handshake: nonces
-4. **Messages 3 and 4** — The 4-way handshake: keys
-5. **Encrypted now** — And what a listener could still do
+1. **Поиск сети** — Маяк (beacon), затем зондирование (probe)
+2. **Подключение к сети** — Две формальности: приветствие, затем присоединение
+3. **Сообщения 1 и 2** — 4-стороннее рукопожатие: случайные числа (nonce)
+4. **Сообщения 3 и 4** — 4-стороннее рукопожатие: ключи
+5. **Теперь шифрование** — И что всё же может сделать подслушивающий
 
 ## Связано с
-- [WPA3](wpa3.md) — Wi-Fi Protected Access 3
-- [RADIUS](radius.md) — RADIUS and 802.1X (Enterprise Wi-Fi)
-- [Ethernet](ethernet.md) — Ethernet and Switches
-- [Captive Portal](captive-portal.md) — Wi-Fi login pages
-- [DHCP](../03-naming-config/dhcp.md) — Dynamic Host Configuration Protocol
+- [WPA3](wpa3.md) — Защищённый доступ Wi-Fi 3 (Wi-Fi Protected Access 3)
+- [RADIUS](radius.md) — RADIUS и 802.1X (корпоративный Wi-Fi)
+- [Ethernet](ethernet.md) — Ethernet и коммутаторы
+- [Captive Portal](captive-portal.md) — Страницы входа в Wi-Fi
+- [DHCP](../03-naming-config/dhcp.md) — Протокол динамической настройки узла (Dynamic Host Configuration Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

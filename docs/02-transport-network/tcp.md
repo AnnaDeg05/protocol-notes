@@ -1,34 +1,34 @@
 # TCP
-*Transmission Control Protocol*
+*Протокол управления передачей (Transmission Control Protocol)*
 
 > Раздел: Транспорт и сеть
 
 ## Суть
-TCP turns the internet's best-effort packet delivery into a reliable, ordered stream of bytes. It numbers every byte, acknowledges what arrives, resends what goes missing, and paces the sender so neither the other side nor the network is overwhelmed.
+TCP превращает негарантированную доставку пакетов в интернете в надёжный упорядоченный поток байтов. Он нумерует каждый байт, подтверждает полученное, повторно отправляет потерянное и регулирует скорость отправки, чтобы не перегрузить ни получателя, ни сеть.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Transport (Layer 4) |
-| Connection | Three-way handshake |
-| Reliability | Sequence numbers + ACKs |
-| Recovery | Retransmission |
-| Header | 20-60 bytes |
-| Defined in | RFC 9293 |
+| Уровень | Транспортный (4) |
+| Соединение | Трёхстороннее рукопожатие |
+| Надёжность | Порядковые номера + ACK |
+| Восстановление | Повторная передача |
+| Заголовок | 20–60 байт |
+| Описан в | RFC 9293 |
 
 ## Как это работает (шаги)
-1. **Open connection** — Three-way handshake
-2. **Send data** — Every byte is numbered
-3. **Two segments back** — One of them is lost
-4. **A gap is noticed** — Duplicate ACK with SACK
-5. **Resend the gap** — Only the missing bytes
-6. **Close connection** — Each side says goodbye
+1. **Открытие соединения** — Трёхстороннее рукопожатие
+2. **Отправка данных** — Каждый байт пронумерован
+3. **Два сегмента назад** — Один из них потерян
+4. **Замечен пропуск** — Повторный ACK с SACK
+5. **Повторная отправка** — Только недостающие байты
+6. **Закрытие соединения** — Каждая сторона прощается
 
 ## Связано с
-- [IP](ip.md) — Internet Protocol
-- [UDP](udp.md) — User Datagram Protocol
-- [QUIC](quic.md) — HTTP/3 over QUIC
-- [HTTP](../01-web/http.md) — Hypertext Transfer Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
+- [IP](ip.md) — Интернет-протокол (Internet Protocol)
+- [UDP](udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
+- [QUIC](quic.md) — HTTP/3 поверх QUIC
+- [HTTP](../01-web/http.md) — Протокол передачи гипертекста (Hypertext Transfer Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

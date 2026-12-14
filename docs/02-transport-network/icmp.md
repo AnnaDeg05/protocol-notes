@@ -1,32 +1,32 @@
 # ICMP
-*Internet Control Message Protocol*
+*Протокол контрольных сообщений (Internet Control Message Protocol)*
 
 > Раздел: Транспорт и сеть
 
 ## Суть
-ICMP is how the network reports back: a router says a packet's time ran out, a server says nothing is listening on a port. Tools like ping and traceroute are built from these messages. It travels inside IP but carries no application data.
+ICMP — способ, которым сеть сообщает о проблемах: роутер говорит, что время жизни пакета вышло, сервер — что на порту никто не слушает. Из этих сообщений сделаны утилиты ping и traceroute. Передаётся внутри IP, но не несёт данных приложений.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Network (Layer 3) |
-| Carried in | IP (protocol 1) |
-| Messages | A type and a code |
-| Tools | ping, tracert / traceroute |
-| Often | Filtered by firewalls |
-| Defined in | RFC 792 (IPv6: RFC 4443) |
+| Уровень | Сетевой (3) |
+| Передаётся в | IP (протокол 1) |
+| Сообщения | Тип и код |
+| Утилиты | ping, tracert / traceroute |
+| Часто | Фильтруется межсетевыми экранами |
+| Описан в | RFC 792 (для IPv6: RFC 4443) |
 
 ## Как это работает (шаги)
-1. **Ping** — Echo request
-2. **Echo reply** — Round-trip time
-3. **TTL 1** — The first router answers
-4. **TTL 2** — The next router answers
-5. **That's traceroute** — TTL 1, 2, 3 ... until it arrives
-6. **Unreachable** — Nothing listening on that port
+1. **Ping** — Эхо-запрос
+2. **Эхо-ответ** — Время прохождения туда-обратно
+3. **TTL 1** — Отвечает первый роутер
+4. **TTL 2** — Отвечает следующий роутер
+5. **Это и есть traceroute** — TTL 1, 2, 3 … пока пакет не дойдёт
+6. **Недостижимо** — На этом порту никто не слушает
 
 ## Связано с
-- [IP](ip.md) — Internet Protocol
-- [IPv6](ipv6.md) — IPv6: SLAAC and neighbour discovery
-- [UDP](udp.md) — User Datagram Protocol
+- [IP](ip.md) — Интернет-протокол (Internet Protocol)
+- [IPv6](ipv6.md) — IPv6: SLAAC и обнаружение соседей
+- [UDP](udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

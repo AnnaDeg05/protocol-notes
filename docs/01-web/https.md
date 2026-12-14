@@ -1,34 +1,34 @@
 # HTTPS
-*HTTP Secure*
+*Защищённый HTTP (HTTP Secure)*
 
 > Раздел: Веб и прокси
 
 ## Суть
-HTTPS is HTTP sent through an encrypted TLS connection. TLS proves the server is who it claims to be with a certificate, agrees on fresh encryption keys, and then protects every request and response from being read or changed on the way.
+HTTPS — это HTTP, переданный через зашифрованное TLS-соединение. TLS с помощью сертификата подтверждает, что сервер тот, за кого себя выдаёт, согласует новые ключи шифрования и защищает каждый запрос и ответ от чтения и подмены по дороге.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (HTTP over TLS) |
-| Default port | 443 |
-| Transport | TCP |
-| Security | TLS 1.3 (1.2 still common) |
-| Proves | Server identity (certificate) |
-| Defined in | RFC 9110, RFC 8446 |
+| Уровень | Прикладной (HTTP поверх TLS) |
+| Порт по умолчанию | 443 |
+| Транспорт | TCP |
+| Защита | TLS 1.3 (TLS 1.2 ещё распространён) |
+| Что подтверждает | Личность сервера (сертификат) |
+| Описан в | RFC 9110, RFC 8446 |
 
 ## Как это работает (шаги)
-1. **Secure request** — Browser asks for https://
-2. **DNS lookup** — Same lookup as HTTP, not encrypted
-3. **TCP handshake** — Opens a connection to port 443
-4. **TLS handshake** — Agrees on keys, checks the certificate
-5. **Encrypted exchange** — HTTP inside TLS records
-6. **Page rendering** — Browser shows the padlock
+1. **Защищённый запрос** — Браузер запрашивает https://
+2. **Поиск DNS** — Тот же запрос, что и для HTTP, без шифрования
+3. **TCP-рукопожатие** — Открывается соединение с портом 443
+4. **TLS-рукопожатие** — Согласование ключей и проверка сертификата
+5. **Зашифрованный обмен** — HTTP внутри TLS-записей
+6. **Отрисовка страницы** — Браузер показывает значок замка
 
 ## Связано с
-- [HTTP](http.md) — Hypertext Transfer Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [DNS](../03-naming-config/dns.md) — Domain Name System
-- [DNS over HTTPS](../03-naming-config/doh.md) — DNS queries inside HTTPS
+- [HTTP](http.md) — Протокол передачи гипертекста (Hypertext Transfer Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [DNS](../03-naming-config/dns.md) — Система доменных имён (Domain Name System)
+- [DNS over HTTPS](../03-naming-config/doh.md) — DNS-запросы внутри HTTPS
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

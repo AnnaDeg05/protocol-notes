@@ -1,34 +1,34 @@
 # SMB
-*Server Message Block (SMB 3)*
+*Блок серверных сообщений (Server Message Block, SMB 3)*
 
 > Раздел: Почта, файлы, удалённый доступ
 
 ## Суть
-SMB is how Windows shares files and printers: a mapped network drive, a NAS at home. macOS and Linux speak it too. Over one TCP connection to port 445 the client agrees on a version, logs in and connects to a share, then opens, reads, writes and closes files with numbered requests.
+SMB — способ, которым Windows делится файлами и принтерами: сетевой диск, домашний NAS. macOS и Linux его тоже понимают. По одному TCP-соединению на порт 445 клиент согласует версию, входит в систему и подключается к общей папке, а затем открывает, читает, пишет и закрывает файлы пронумерованными запросами.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Port | TCP 445 |
-| Version | SMB 3.1.1 |
-| Login | NTLM or Kerberos |
-| Protection | Signing, optional encryption |
-| Defined in | MS-SMB2 (Microsoft) |
+| Уровень | Прикладной (7) |
+| Порт | TCP 445 |
+| Версия | SMB 3.1.1 |
+| Вход | NTLM или Kerberos |
+| Защита | Подпись, необязательное шифрование |
+| Описан в | MS-SMB2 (Microsoft) |
 
 ## Как это работает (шаги)
-1. **Port 445** — A TCP connection to the NAS
-2. **Negotiate** — Agree on a version
-3. **NTLM challenge** — The NAS sends a random number
-4. **NTLM response** — Proof, not the password
-5. **Connect a share** — The Documents share
-6. **Open the file** — With CREATE
-7. **Read it** — The whole file in one request
-8. **Close the file** — And keep 445 at home
+1. **Порт 445** — TCP-соединение с NAS
+2. **Согласование** — Выбор версии
+3. **Вызов NTLM** — NAS присылает случайное число
+4. **Ответ NTLM** — Доказательство, а не пароль
+5. **Подключение к папке** — Общая папка Documents
+6. **Открытие файла** — Командой CREATE
+7. **Чтение** — Весь файл одним запросом
+8. **Закрытие файла** — И порт 445 остаётся только дома
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [FTP](ftp.md) — File Transfer Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [FTP](ftp.md) — Протокол передачи файлов (File Transfer Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

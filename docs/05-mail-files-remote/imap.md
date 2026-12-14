@@ -1,32 +1,32 @@
 # IMAP
-*Internet Message Access Protocol*
+*Протокол доступа к сообщениям (Internet Message Access Protocol)*
 
 > Раздел: Почта, файлы, удалённый доступ
 
 ## Суть
-IMAP lets mail apps work with a mailbox that stays on the server. Folders, read and flagged marks and deletions are kept there, so a phone, a laptop and webmail all see the same mailbox. The server can also tell an app about new mail as it arrives.
+IMAP позволяет почтовым приложениям работать с ящиком, который остаётся на сервере. Папки, отметки «прочитано» и «важное» и удаления хранятся там, поэтому телефон, ноутбук и веб-почта видят один и тот же ящик. Сервер также может сообщать приложению о новой почте по мере поступления.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Ports | 993 (TLS), 143 (STARTTLS) |
-| Transport | TCP |
-| Model | Mail stays on the server |
-| Syncs | Folders and flags |
-| Defined in | RFC 9051, RFC 3501 |
+| Уровень | Прикладной (7) |
+| Порты | 993 (TLS), 143 (STARTTLS) |
+| Транспорт | TCP |
+| Модель | Почта остаётся на сервере |
+| Что синхронизирует | Папки и флаги |
+| Описан в | RFC 9051, RFC 3501 |
 
 ## Как это работает (шаги)
-1. **Connect securely** — Port 993, TLS from the start
-2. **Log in** — Commands carry tags
-3. **Open the inbox** — SELECT a folder
-4. **Read a message** — FETCH, and the \\Seen flag
-5. **Wait for new mail** — IDLE: the server pushes
+1. **Защищённое подключение** — Порт 993, TLS с самого начала
+2. **Вход** — Команды снабжены метками
+3. **Открытие входящих** — SELECT папки
+4. **Чтение письма** — FETCH и флаг Seen
+5. **Ожидание новой почты** — IDLE: сервер присылает сам
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
-- [POP3](pop3.md) — Post Office Protocol, version 3
-- [SMTP](smtp.md) — Simple Mail Transfer Protocol
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
+- [POP3](pop3.md) — Почтовый протокол, версия 3 (Post Office Protocol 3)
+- [SMTP](smtp.md) — Простой протокол передачи почты (Simple Mail Transfer Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

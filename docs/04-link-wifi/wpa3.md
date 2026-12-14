@@ -1,30 +1,30 @@
 # WPA3
-*Wi-Fi Protected Access 3*
+*Защищённый доступ Wi-Fi 3 (Wi-Fi Protected Access 3)*
 
 > Раздел: Канальный уровень и Wi-Fi
 
 ## Суть
-WPA3 is the current Wi-Fi security standard. Its Personal mode keeps the simple shared password but changes how it is checked: SAE, a password exchange that no recording can attack offline, gives every connection a fresh key. It also makes protected management frames compulsory.
+WPA3 — актуальный стандарт безопасности Wi-Fi. Его режим Personal сохраняет простой общий пароль, но меняет способ проверки: SAE — обмен, который нельзя атаковать офлайн по записи трафика, — даёт каждому соединению новый ключ. Также он делает обязательной защиту служебных кадров.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Data Link (Layer 2) |
-| Password check | SAE (Dragonfly) |
-| Then | The 4-way handshake |
-| Required | Protected management frames |
-| Since | 2018 |
-| Defined in | IEEE 802.11-2020, RFC 7664 |
+| Уровень | Канальный (2) |
+| Проверка пароля | SAE (Dragonfly) |
+| Затем | 4-стороннее рукопожатие |
+| Обязательно | Защищённые служебные кадры |
+| С какого года | 2018 |
+| Описан в | IEEE 802.11-2020, RFC 7664 |
 
 ## Как это работает (шаги)
-1. **A WPA3 network** — The beacon asks for SAE
-2. **SAE commit** — Each side commits to the password
-3. **SAE confirm** — Proof, without the password
-4. **Join, handshake** — Then the 4-way handshake, as in WPA2
-5. **Why it's safer** — Forged disconnects stop working
+1. **Сеть WPA3** — Маяк запрашивает SAE
+2. **SAE Commit** — Каждая сторона «фиксирует» пароль
+3. **SAE Confirm** — Доказательство без передачи пароля
+4. **Подключение и рукопожатие** — Затем 4-стороннее рукопожатие, как в WPA2
+5. **Почему безопаснее** — Поддельные отключения перестают работать
 
 ## Связано с
-- [Wi-Fi](wifi.md) — Wi-Fi (802.11) with WPA2
-- [RADIUS](radius.md) — RADIUS and 802.1X (Enterprise Wi-Fi)
+- [Wi-Fi](wifi.md) — Wi-Fi (802.11) с WPA2
+- [RADIUS](radius.md) — RADIUS и 802.1X (корпоративный Wi-Fi)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

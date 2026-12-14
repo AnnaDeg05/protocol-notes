@@ -1,32 +1,32 @@
 # Modbus
-*Modbus/TCP, for industrial control*
+*Modbus/TCP для промышленного управления*
 
 > Раздел: Промышленные сети
 
 ## Суть
-Modbus is one of the oldest and most widely used protocols in industrial control (OT): PLCs, sensors, motor drives and meters in factories, water works and buildings speak it. A client reads and writes numbered registers and coils on a device. Modbus/TCP carries the same small messages over TCP port 502, with no login and no encryption.
+Modbus — один из старейших и самых распространённых протоколов промышленной автоматизации (OT, операционные технологии): на нём говорят ПЛК, датчики, приводы двигателей и счётчики на заводах, водоканалах и в зданиях. Клиент читает и записывает пронумерованные регистры и катушки (coils) устройства. Modbus/TCP передаёт те же небольшие сообщения по TCP-порту 502, без входа и без шифрования.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Port | TCP 502 |
-| Since | 1979, by Modicon |
-| Data | 16-bit registers, on/off coils |
-| Security | None built in |
-| Defined in | Modbus.org specifications |
+| Уровень | Прикладной (7) |
+| Порт | TCP 502 |
+| С какого года | 1979, Modicon |
+| Данные | 16-битные регистры, катушки «вкл/выкл» |
+| Безопасность | Встроенной нет |
+| Описан в | Спецификации Modbus.org |
 
 ## Как это работает (шаги)
-1. **Port 502** — A TCP connection to the PLC
-2. **Read registers** — Function 3: four numbers
-3. **Write a setpoint** — Function 6: one register
-4. **Start a pump** — Function 5: a coil
-5. **An exception** — No such register
-6. **No security** — Anyone who can reach it
+1. **Порт 502** — TCP-соединение с ПЛК
+2. **Чтение регистров** — Функция 3: четыре числа
+3. **Запись уставки** — Функция 6: один регистр
+4. **Запуск насоса** — Функция 5: катушка
+5. **Исключение** — Такого регистра нет
+6. **Никакой защиты** — Доступно любому, кто достучится
 
 ## Связано с
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [IP](../02-transport-network/ip.md) — Internet Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [IP](../02-transport-network/ip.md) — Интернет-протокол (Internet Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

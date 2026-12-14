@@ -1,31 +1,31 @@
 # NTP
-*Network Time Protocol*
+*Протокол сетевого времени (Network Time Protocol)*
 
 > Раздел: Имена, адреса, время
 
 ## Суть
-Computer clocks drift by seconds a week, and a lot depends on them: certificates have dates, logins and payments expire, logs from different machines must line up. NTP sets a clock from a time server. One small request and answer carry four timestamps, enough to work out how far off the clock is and how long the network took.
+Часы компьютеров уходят на секунды в неделю, а от них многое зависит: у сертификатов есть даты, входы и платежи истекают, журналы разных машин должны сходиться. NTP выставляет часы по серверу времени через интернет. Один небольшой запрос и ответ несут четыре метки времени — этого достаточно, чтобы вычислить, насколько часы уходят и сколько шла сеть.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Port | UDP 123 |
-| Message | 48 bytes |
-| Timestamps | 4: T1 to T4 |
-| Accuracy | A few milliseconds online |
-| Defined in | RFC 5905 |
+| Уровень | Прикладной (7) |
+| Порт | UDP 123 |
+| Сообщение | 48 байт |
+| Метки времени | 4: от T1 до T4 |
+| Точность | Несколько миллисекунд онлайн |
+| Описан в | RFC 5905 |
 
 ## Как это работает (шаги)
-1. **Clocks drift** — The laptop's clock is a little slow
-2. **Ask for the time** — T1: when the request leaves
-3. **The answer** — T2 and T3 from the server, T4 on arrival
-4. **The offset** — Four times, two answers
-5. **Ease it in** — No jumps backwards
+1. **Часы уходят** — Часы ноутбука немного отстают
+2. **Запрос времени** — T1: когда запрос ушёл
+3. **Ответ** — T2 и T3 от сервера, T4 при получении
+4. **Смещение** — Четыре времени, два ответа
+5. **Плавная подстройка** — Без скачков назад
 
 ## Связано с
-- [UDP](../02-transport-network/udp.md) — User Datagram Protocol
-- [IP](../02-transport-network/ip.md) — Internet Protocol
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
+- [UDP](../02-transport-network/udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
+- [IP](../02-transport-network/ip.md) — Интернет-протокол (Internet Protocol)
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

@@ -1,32 +1,32 @@
 # DNSSEC
-*DNS Security Extensions*
+*Расширения безопасности DNS (DNS Security Extensions)*
 
 > Раздел: Имена, адреса, время
 
 ## Суть
-Plain DNS answers can be forged. DNSSEC lets a resolver check that an answer really comes from the domain's owner. Every set of records is signed; each zone's key is vouched for by its parent, up to the root, whose key resolvers have built in. DNSSEC proves answers are genuine; it doesn't hide them.
+Обычные DNS-ответы можно подделать. DNSSEC позволяет резолверу проверить, что ответ действительно пришёл от владельца домена. Каждый набор записей подписан, а ключ каждой зоны заверяет родительская зона — вплоть до корня, ключ которого встроен в резолверы. DNSSEC доказывает подлинность ответов, но не скрывает их.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Application (Layer 7) |
-| Adds records | RRSIG, DNSKEY, DS |
-| Checked by | The resolver |
-| Trust anchor | The root's key (built in) |
-| Hides queries | No (that's DoH) |
-| Defined in | RFC 4033, 4034, 4035 |
+| Уровень | Прикладной (7) |
+| Добавляет записи | RRSIG, DNSKEY, DS |
+| Кто проверяет | Резолвер |
+| Якорь доверия | Ключ корня (встроен) |
+| Скрывает запросы | Нет (это делает DoH) |
+| Описан в | RFC 4033, 4034, 4035 |
 
 ## Как это работает (шаги)
-1. **Ask as usual** — The laptop's question doesn't change
-2. **Signed answer** — An RRSIG comes with the A record
-3. **The zone's keys** — DNSKEY records, signed too
-4. **Vouched by .com** — The parent's DS record
-5. **Up to the root** — Where the chain ends
-6. **A checked answer** — With the AD flag
+1. **Запрос как обычно** — Вопрос ноутбука не меняется
+2. **Подписанный ответ** — К A-записи приходит RRSIG
+3. **Ключи зоны** — Записи DNSKEY, тоже подписанные
+4. **Заверение от .com** — Запись DS родителя
+5. **До самого корня** — Где цепочка заканчивается
+6. **Проверенный ответ** — С флагом AD
 
 ## Связано с
-- [DNS](dns.md) — Domain Name System
-- [DNS over HTTPS](doh.md) — DNS queries inside HTTPS
-- [TLS/SSL](../07-security-tunnels/tls.md) — Transport Layer Security
+- [DNS](dns.md) — Система доменных имён (Domain Name System)
+- [DNS over HTTPS](doh.md) — DNS-запросы внутри HTTPS
+- [TLS/SSL](../07-security-tunnels/tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

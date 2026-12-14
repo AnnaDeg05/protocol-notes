@@ -1,31 +1,31 @@
 # SOCKS5
-*Socket Secure, version 5*
+*Socket Secure, версия 5*
 
 > Раздел: Шифрование и туннели
 
 ## Суть
-SOCKS is a general-purpose proxy. Where an HTTP proxy understands web requests, a SOCKS proxy simply opens a connection on your behalf and copies the bytes, whatever the protocol: web, email, games, SSH. Apps use it to reach a network through one gateway, or to hide their own address; ssh -D and Tor both offer one.
+SOCKS — универсальный прокси. HTTP-прокси понимает веб-запросы, а SOCKS-прокси просто открывает соединение от вашего имени и копирует байты, каким бы ни был протокол: веб, почта, игры, SSH. Приложения используют его, чтобы выйти в сеть через один шлюз или скрыть свой адрес; ssh -D и Tor тоже предоставляют такой прокси.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Session (Layer 5) |
-| Port | 1080 |
-| Carries | Any TCP, and UDP |
-| Logins | None, or user and password |
-| Offered by | ssh -D, Tor, proxy servers |
-| Defined in | RFC 1928, RFC 1929 |
+| Уровень | Сеансовый (5) |
+| Порт | 1080 |
+| Что передаёт | Любой TCP и UDP |
+| Вход | Без входа или логин и пароль |
+| Кто предоставляет | ssh -D, Tor, прокси-серверы |
+| Описан в | RFC 1928, RFC 1929 |
 
 ## Как это работает (шаги)
-1. **To the proxy** — TCP to port 1080
-2. **Greeting** — Version 5, and how to log in
-3. **Where to?** — Connect to www.example.com:443
-4. **In the tunnel** — Copied both ways, unread
+1. **К прокси** — TCP на порт 1080
+2. **Приветствие** — Версия 5 и способ входа
+3. **Куда?** — Подключиться к www.example.com:443
+4. **В туннеле** — Копируется в обе стороны, не читаясь
 
 ## Связано с
-- [HTTP Proxy](../01-web/http-proxy.md) — Forward proxy, and CONNECT for HTTPS
-- [SSH](../05-mail-files-remote/ssh.md) — Secure Shell
-- [TCP](../02-transport-network/tcp.md) — Transmission Control Protocol
-- [WireGuard](wireguard.md) — A modern VPN
+- [HTTP-прокси](../01-web/http-proxy.md) — Прямой прокси и CONNECT для HTTPS
+- [SSH](../05-mail-files-remote/ssh.md) — Защищённая оболочка (Secure Shell)
+- [TCP](../02-transport-network/tcp.md) — Протокол управления передачей (Transmission Control Protocol)
+- [WireGuard](wireguard.md) — Современный VPN
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

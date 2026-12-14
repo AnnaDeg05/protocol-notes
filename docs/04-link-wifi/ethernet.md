@@ -1,34 +1,34 @@
 # Ethernet
-*Ethernet and Switches*
+*Ethernet и коммутаторы*
 
 > Раздел: Канальный уровень и Wi-Fi
 
 ## Суть
-Ethernet carries almost every wired network, and Wi-Fi access points pass their traffic on to it. Every network card has a 48-bit MAC address. A frame says which card it is for and which card sent it, and a switch delivers it: it learns which port each address is behind from the frames it sees, and sends each frame only where it needs to go.
+Ethernet обслуживает почти все проводные сети, а точки доступа Wi-Fi передают в него свой трафик. У каждой сетевой карты есть 48-битный MAC-адрес. Кадр указывает, кому он адресован и кто его отправил, а коммутатор доставляет его: по кадрам, которые он видит, он запоминает, за каким портом какой адрес, и отправляет каждый кадр только туда, куда нужно.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Data Link (Layer 2) |
-| Address | 48-bit MAC |
-| Header | 14 bytes, plus a 4-byte FCS |
-| Frame size | 64 to 1,518 bytes |
-| Speeds | 10 Mb/s to 800 Gb/s |
-| Defined in | IEEE 802.3 |
+| Уровень | Канальный (2) |
+| Адрес | 48-битный MAC |
+| Заголовок | 14 байт плюс 4 байта FCS |
+| Размер кадра | От 64 до 1518 байт |
+| Скорости | От 10 Мбит/с до 800 Гбит/с |
+| Описан в | IEEE 802.3 |
 
 ## Как это работает (шаги)
-1. **Who has the NAS?** — A broadcast asks for a MAC address
-2. **Learn, then flood** — The switch notes where the laptop is
-3. **Only the NAS answers** — The reply goes to one port
-4. **Port to port** — Frames go only where they must
-5. **Off the network** — A frame for the router
-6. **A new frame** — Every hop rewraps the packet
+1. **У кого NAS?** — Широковещательный запрос MAC-адреса
+2. **Запомнить, затем разослать** — Коммутатор отмечает, где ноутбук
+3. **Отвечает только NAS** — Ответ уходит на один порт
+4. **От порта к порту** — Кадры идут только туда, куда нужно
+5. **За пределы сети** — Кадр для роутера
+6. **Новый кадр** — Каждый переход упаковывает пакет заново
 
 ## Связано с
-- [IP](../02-transport-network/ip.md) — Internet Protocol
-- [Wi-Fi](wifi.md) — Wi-Fi (802.11) with WPA2
-- [PPPoE](pppoe.md) — Point-to-Point Protocol over Ethernet
-- [IGMP](../02-transport-network/igmp.md) — Internet Group Management Protocol
-- [DHCP](../03-naming-config/dhcp.md) — Dynamic Host Configuration Protocol
+- [IP](../02-transport-network/ip.md) — Интернет-протокол (Internet Protocol)
+- [Wi-Fi](wifi.md) — Wi-Fi (802.11) с WPA2
+- [PPPoE](pppoe.md) — Протокол «точка-точка» поверх Ethernet (Point-to-Point Protocol over Ethernet)
+- [IGMP](../02-transport-network/igmp.md) — Протокол управления группами (Internet Group Management Protocol)
+- [DHCP](../03-naming-config/dhcp.md) — Протокол динамической настройки узла (Dynamic Host Configuration Protocol)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

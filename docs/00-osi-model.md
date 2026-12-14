@@ -1,15 +1,19 @@
 # Модель OSI и протоколы
 
-Уровень указан так, как он дан на сайте.
+Протоколы сгруппированы по уровню, указанному на сайте-источнике.
 
 ## ?
 - [Captive Portal](../docs/04-link-wifi/captive-portal.md)
 - [TLS/SSL](../docs/07-security-tunnels/tls.md)
 
-## Application (HTTP over TLS)
-- [HTTPS](../docs/01-web/https.md)
+## Канальный (2)
+- [Ethernet](../docs/04-link-wifi/ethernet.md)
+- [PPPoE](../docs/04-link-wifi/pppoe.md)
+- [Wi-Fi](../docs/04-link-wifi/wifi.md)
+- [WPA3](../docs/04-link-wifi/wpa3.md)
+- [RADIUS](../docs/04-link-wifi/radius.md)
 
-## Application (Layer 7)
+## Прикладной (7)
 - [HTTP](../docs/01-web/http.md)
 - [WebSocket](../docs/01-web/websocket.md)
 - [WebRTC](../docs/06-realtime-media/webrtc.md)
@@ -28,18 +32,17 @@
 - [FTP](../docs/05-mail-files-remote/ftp.md)
 - [SMB](../docs/05-mail-files-remote/smb.md)
 - [SSH](../docs/05-mail-files-remote/ssh.md)
-- [HTTP Proxy](../docs/01-web/http-proxy.md)
-- [Reverse Proxy](../docs/01-web/reverse-proxy.md)
+- [HTTP-прокси](../docs/01-web/http-proxy.md)
+- [Обратный прокси](../docs/01-web/reverse-proxy.md)
 - [Modbus](../docs/08-industrial/modbus.md)
 
-## Data Link (Layer 2)
-- [Ethernet](../docs/04-link-wifi/ethernet.md)
-- [PPPoE](../docs/04-link-wifi/pppoe.md)
-- [Wi-Fi](../docs/04-link-wifi/wifi.md)
-- [WPA3](../docs/04-link-wifi/wpa3.md)
-- [RADIUS](../docs/04-link-wifi/radius.md)
+## Прикладной (HTTP поверх TLS)
+- [HTTPS](../docs/01-web/https.md)
 
-## Network (Layer 3)
+## Сеансовый (5)
+- [SOCKS5](../docs/07-security-tunnels/socks5.md)
+
+## Сетевой (3)
 - [IP](../docs/02-transport-network/ip.md)
 - [IPv6](../docs/02-transport-network/ipv6.md)
 - [ICMP](../docs/02-transport-network/icmp.md)
@@ -47,10 +50,7 @@
 - [WireGuard](../docs/07-security-tunnels/wireguard.md)
 - [IPsec](../docs/07-security-tunnels/ipsec.md)
 
-## Session (Layer 5)
-- [SOCKS5](../docs/07-security-tunnels/socks5.md)
-
-## Transport (Layer 4)
+## Транспортный (4)
 - [QUIC](../docs/02-transport-network/quic.md)
 - [TCP](../docs/02-transport-network/tcp.md)
 - [UDP](../docs/02-transport-network/udp.md)

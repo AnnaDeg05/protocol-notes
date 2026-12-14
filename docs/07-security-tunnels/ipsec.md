@@ -1,33 +1,33 @@
 # IPsec
-*IP Security*
+*Защита IP (IP Security)*
 
 > Раздел: Шифрование и туннели
 
 ## Суть
-IPsec protects IP packets themselves. IKEv2 sets things up: the two sides agree on algorithms, make keys and prove who they are with certificates or other credentials. Then ESP carries each packet encrypted inside another. IPsec links offices together and brings laptops into company networks, and it is built into most operating systems and firewalls.
+IPsec защищает сами IP-пакеты. IKEv2 всё настраивает: стороны согласуют алгоритмы, создают ключи и доказывают, кто они, сертификатами или другими данными. Затем ESP несёт каждый пакет зашифрованным внутри другого. IPsec соединяет офисы и подключает ноутбуки к корпоративным сетям; он встроен в большинство операционных систем и межсетевых экранов.
 
 ## Ключевые параметры
 | Параметр | Значение |
 |---|---|
-| Layer | Network (Layer 3) |
-| Setup | IKEv2, UDP 500 |
-| Behind NAT | UDP 4500 |
-| Data | ESP (IP protocol 50) |
-| Identity | Certificates, EAP, keys |
-| Defined in | RFC 7296, RFC 4303 |
+| Уровень | Сетевой (3) |
+| Установка | IKEv2, UDP 500 |
+| За NAT | UDP 4500 |
+| Данные | ESP (IP-протокол 50) |
+| Идентификация | Сертификаты, EAP, ключи |
+| Описан в | RFC 7296, RFC 4303 |
 
 ## Как это работает (шаги)
-1. **IKE_SA_INIT** — Agree on algorithms, swap keys
-2. **A NAT in the way** — So everything moves to port 4500
-3. **IKE_AUTH** — Prove who you are, encrypted
-4. **Into the tunnel** — The whole packet, encrypted
-5. **Out and back** — Through the gateway and home again
-6. **Which VPN?** — IPsec or WireGuard
+1. **IKE_SA_INIT** — Согласование алгоритмов, обмен ключами
+2. **NAT на пути** — Поэтому всё переходит на порт 4500
+3. **IKE_AUTH** — Доказываем, кто мы, в зашифрованном виде
+4. **В туннель** — Весь пакет зашифрован
+5. **Туда и обратно** — Через шлюз и домой
+6. **Какой VPN?** — IPsec или WireGuard
 
 ## Связано с
-- [IP](../02-transport-network/ip.md) — Internet Protocol
-- [UDP](../02-transport-network/udp.md) — User Datagram Protocol
-- [WireGuard](wireguard.md) — A modern VPN
-- [TLS/SSL](tls.md) — Transport Layer Security
+- [IP](../02-transport-network/ip.md) — Интернет-протокол (Internet Protocol)
+- [UDP](../02-transport-network/udp.md) — Протокол пользовательских датаграмм (User Datagram Protocol)
+- [WireGuard](wireguard.md) — Современный VPN
+- [TLS/SSL](tls.md) — Защита транспортного уровня (Transport Layer Security)
 
 [← К оглавлению](../../README.md) · [Карта связей](../../relations.md)

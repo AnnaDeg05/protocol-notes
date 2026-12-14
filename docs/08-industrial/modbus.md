@@ -15,7 +15,7 @@ Modbus — один из старейших и самых распростран
 | С | 1979, Modicon |
 | Данные | 16-битные регистры, катушки вкл./выкл. |
 | Безопасность | Встроенной нет |
-| Описан в | Спецификации Modbus.org |
+| Описан в | Спецификации `Modbus.org` |
 
 ## Принцип работы
 
@@ -93,21 +93,42 @@ Modbus — один из старейших и самых распростран
 - Вход: нет
 - Защищать: отдельными сетями
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as 192.168.1.20
+    P1->>P2: 1. TCP - 51874 → 502 [SYN] Seq=0
+    P2->>P1: 2. TCP - 502 → 51874 [SYN, ACK] Seq=0 Ack=1
+    P1->>P2: 3. TCP - 51874 → 502 [ACK] Seq=1 Ack=1
+    P1->>P2: 4. Modbus/TCP - Query: Trans: 1, Unit: 1, Func: 3: Read Holding Registers
+    P2->>P1: 5. Modbus/TCP - Response: Trans: 1, Unit: 1, Func: 3: Read Holding Registers
+    P1->>P2: 6. Modbus/TCP - Query: Trans: 2, Unit: 1, Func: 6: Write Single Register
+    P2->>P1: 7. Modbus/TCP - Response: Trans: 2, Unit: 1, Func: 6: Write Single Register
+    P1->>P2: 8. Modbus/TCP - Query: Trans: 3, Unit: 1, Func: 5: Write Single Coil
+    P2->>P1: 9. Modbus/TCP - Response: Trans: 3, Unit: 1, Func: 5: Write Single Coil
+    P1->>P2: 10. Modbus/TCP - Query: Trans: 4, Unit: 1, Func: 3: Read Holding Registers
+    P2->>P1: 11. Modbus/TCP - Response: Trans: 4, Unit: 1, Func: 131: Exception: Illegal data addres
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 192.168.1.20 | TCP | 51874 → 502 [SYN] Seq=0 | 66 B |
-| 2 | 0.001s | 192.168.1.20 | 192.168.1.10 | TCP | 502 → 51874 [SYN, ACK] Seq=0 Ack=1 | 66 B |
-| 3 | 0.002s | 192.168.1.10 | 192.168.1.20 | TCP | 51874 → 502 [ACK] Seq=1 Ack=1 | 60 B |
-| 4 | 0.002s | 192.168.1.10 | 192.168.1.20 | Modbus/TCP | Query: Trans: 1; Unit: 1, Func: 3: Read Holding Registers | 66 B |
-| 5 | 0.005s | 192.168.1.20 | 192.168.1.10 | Modbus/TCP | Response: Trans: 1; Unit: 1, Func: 3: Read Holding Registers | 71 B |
-| 6 | 3.000s | 192.168.1.10 | 192.168.1.20 | Modbus/TCP | Query: Trans: 2; Unit: 1, Func: 6: Write Single Register | 66 B |
-| 7 | 3.002s | 192.168.1.20 | 192.168.1.10 | Modbus/TCP | Response: Trans: 2; Unit: 1, Func: 6: Write Single Register | 66 B |
-| 8 | 5.000s | 192.168.1.10 | 192.168.1.20 | Modbus/TCP | Query: Trans: 3; Unit: 1, Func: 5: Write Single Coil | 66 B |
-| 9 | 5.002s | 192.168.1.20 | 192.168.1.10 | Modbus/TCP | Response: Trans: 3; Unit: 1, Func: 5: Write Single Coil | 66 B |
-| 10 | 7.000s | 192.168.1.10 | 192.168.1.20 | Modbus/TCP | Query: Trans: 4; Unit: 1, Func: 3: Read Holding Registers | 66 B |
-| 11 | 7.002s | 192.168.1.20 | 192.168.1.10 | Modbus/TCP | Response: Trans: 4; Unit: 1, Func: 131: Exception: Illegal data address | 63 B |
+| 1 | 0.000s | `192.168.1.10` | `192.168.1.20` | TCP | 51874 → 502 [SYN] Seq=0 | 66 B |
+| 2 | 0.001s | `192.168.1.20` | `192.168.1.10` | TCP | 502 → 51874 [SYN, ACK] Seq=0 Ack=1 | 66 B |
+| 3 | 0.002s | `192.168.1.10` | `192.168.1.20` | TCP | 51874 → 502 [ACK] Seq=1 Ack=1 | 60 B |
+| 4 | 0.002s | `192.168.1.10` | `192.168.1.20` | Modbus/TCP | Query: Trans: 1; Unit: 1, Func: 3: Read Holding Registers | 66 B |
+| 5 | 0.005s | `192.168.1.20` | `192.168.1.10` | Modbus/TCP | Response: Trans: 1; Unit: 1, Func: 3: Read Holding Registers | 71 B |
+| 6 | 3.000s | `192.168.1.10` | `192.168.1.20` | Modbus/TCP | Query: Trans: 2; Unit: 1, Func: 6: Write Single Register | 66 B |
+| 7 | 3.002s | `192.168.1.20` | `192.168.1.10` | Modbus/TCP | Response: Trans: 2; Unit: 1, Func: 6: Write Single Register | 66 B |
+| 8 | 5.000s | `192.168.1.10` | `192.168.1.20` | Modbus/TCP | Query: Trans: 3; Unit: 1, Func: 5: Write Single Coil | 66 B |
+| 9 | 5.002s | `192.168.1.20` | `192.168.1.10` | Modbus/TCP | Response: Trans: 3; Unit: 1, Func: 5: Write Single Coil | 66 B |
+| 10 | 7.000s | `192.168.1.10` | `192.168.1.20` | Modbus/TCP | Query: Trans: 4; Unit: 1, Func: 3: Read Holding Registers | 66 B |
+| 11 | 7.002s | `192.168.1.20` | `192.168.1.10` | Modbus/TCP | Response: Trans: 4; Unit: 1, Func: 131: Exception: Illegal data address | 63 B |
 
 ## Связанные протоколы
 

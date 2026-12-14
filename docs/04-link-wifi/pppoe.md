@@ -84,29 +84,57 @@
 - Самый большой пакет: 1492 байта
 - MSS: 1460 → 1452 (ограничено)
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as 00:00:5e:00:53:02
+    participant P2 as Все (broadcast)
+    participant P3 as 00:00:5e:00:53:fe
+    P1->>P2: 1. PPPoED - Active Discovery Initiation (PADI)
+    P3->>P1: 2. PPPoED - Active Discovery Offer (PADO) AC-Name='bng-1.example.net'
+    P1->>P3: 3. PPPoED - Active Discovery Request (PADR)
+    P3->>P1: 4. PPPoED - Active Discovery Session-confirmation (PADS)
+    P1->>P3: 5. PPP LCP - Configuration Request
+    P3->>P1: 6. PPP LCP - Configuration Ack
+    P3->>P1: 7. PPP LCP - Configuration Request
+    P1->>P3: 8. PPP LCP - Configuration Ack
+    P3->>P1: 9. PPP CHAP - Challenge (NAME='bng-1.example.net')
+    P1->>P3: 10. PPP CHAP - Response (NAME='alex@fibre.example')
+    P3->>P1: 11. PPP CHAP - Success (MESSAGE='Welcome')
+    P3->>P1: 12. PPP IPCP - Configuration Request (IP 198.51.100.1)
+    P1->>P3: 13. PPP IPCP - Configuration Ack (IP 198.51.100.1)
+    P1->>P3: 14. PPP IPCP - Configuration Request (IP 0.0.0.0)
+    P3->>P1: 15. PPP IPCP - Configuration Nak (IP 198.51.100.7)
+    P1->>P3: 16. PPP IPCP - Configuration Request (IP 198.51.100.7)
+    P3->>P1: 17. PPP IPCP - Configuration Ack (IP 198.51.100.7)
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 19 пакетов; ниже приведены пакеты 1–17 (пакеты 18–19 — пакеты данных внутри сеанса).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 00:00:5e:00:53:02 | Broadcast | PPPoED | Active Discovery Initiation (PADI) | 60 B |
-| 2 | 0.006s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPPoED | Active Discovery Offer (PADO) AC-Name='bng-1.example.net' | 73 B |
-| 3 | 0.011s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPPoED | Active Discovery Request (PADR) | 60 B |
-| 4 | 0.017s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPPoED | Active Discovery Session-confirmation (PADS) | 60 B |
-| 5 | 0.022s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPP LCP | Configuration Request | 60 B |
-| 6 | 0.026s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP LCP | Configuration Ack | 60 B |
-| 7 | 0.027s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP LCP | Configuration Request | 60 B |
-| 8 | 0.032s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPP LCP | Configuration Ack | 60 B |
-| 9 | 0.037s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP CHAP | Challenge (NAME='bng-1.example.net') | 60 B |
-| 10 | 0.042s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPP CHAP | Response (NAME='alex@fibre.example') | 61 B |
-| 11 | 0.061s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP CHAP | Success (MESSAGE='Welcome') | 60 B |
-| 12 | 0.061s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP IPCP | Configuration Request (IP 198.51.100.1) | 60 B |
-| 13 | 0.065s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPP IPCP | Configuration Ack (IP 198.51.100.1) | 60 B |
-| 14 | 0.066s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPP IPCP | Configuration Request (IP 0.0.0.0) | 60 B |
-| 15 | 0.071s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP IPCP | Configuration Nak (IP 198.51.100.7) | 60 B |
-| 16 | 0.076s | 00:00:5e:00:53:02 | 00:00:5e:00:53:fe | PPP IPCP | Configuration Request (IP 198.51.100.7) | 60 B |
-| 17 | 0.081s | 00:00:5e:00:53:fe | 00:00:5e:00:53:02 | PPP IPCP | Configuration Ack (IP 198.51.100.7) | 60 B |
+| 1 | 0.000s | `00:00:5e:00:53:02` | Broadcast | PPPoED | Active Discovery Initiation (PADI) | 60 B |
+| 2 | 0.006s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPPoED | Active Discovery Offer (PADO) AC-Name='`bng-1.example.net`' | 73 B |
+| 3 | 0.011s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPPoED | Active Discovery Request (PADR) | 60 B |
+| 4 | 0.017s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPPoED | Active Discovery Session-confirmation (PADS) | 60 B |
+| 5 | 0.022s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPP LCP | Configuration Request | 60 B |
+| 6 | 0.026s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP LCP | Configuration Ack | 60 B |
+| 7 | 0.027s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP LCP | Configuration Request | 60 B |
+| 8 | 0.032s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPP LCP | Configuration Ack | 60 B |
+| 9 | 0.037s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP CHAP | Challenge (NAME='`bng-1.example.net`') | 60 B |
+| 10 | 0.042s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPP CHAP | Response (NAME='alex@fibre.example') | 61 B |
+| 11 | 0.061s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP CHAP | Success (MESSAGE='Welcome') | 60 B |
+| 12 | 0.061s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP IPCP | Configuration Request (IP `198.51.100.1`) | 60 B |
+| 13 | 0.065s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPP IPCP | Configuration Ack (IP `198.51.100.1`) | 60 B |
+| 14 | 0.066s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPP IPCP | Configuration Request (IP `0.0.0.0`) | 60 B |
+| 15 | 0.071s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP IPCP | Configuration Nak (IP `198.51.100.7`) | 60 B |
+| 16 | 0.076s | `00:00:5e:00:53:02` | `00:00:5e:00:53:fe` | PPP IPCP | Configuration Request (IP `198.51.100.7`) | 60 B |
+| 17 | 0.081s | `00:00:5e:00:53:fe` | `00:00:5e:00:53:02` | PPP IPCP | Configuration Ack (IP `198.51.100.7`) | 60 B |
 
 ## Связанные протоколы
 

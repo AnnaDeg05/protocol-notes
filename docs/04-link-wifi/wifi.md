@@ -74,22 +74,45 @@ Wi-Fi передаёт сеть по радио. Прежде чем что-то
 - Слабое место: подбор пароля офлайн
 - Защита: длинный пароль или WPA3
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as 00:00:5e:00:53:01
+    participant P2 as Все (broadcast)
+    participant P3 as 00:00:5e:00:53:10
+    P1->>P2: 1. 802.11 - Beacon, SSID "HomeNet"
+    P3->>P2: 2. 802.11 - Probe Request, any SSID
+    P1->>P3: 3. 802.11 - Probe Response, SSID "HomeNet"
+    P3->>P1: 4. 802.11 - Authentication (Open System), 1 of 2
+    P1->>P3: 5. 802.11 - Authentication (Open System), 2 of 2
+    P3->>P1: 6. 802.11 - Association Request, SSID "HomeNet"
+    P1->>P3: 7. 802.11 - Association Response, AID 1
+    P1->>P3: 8. EAPOL - Key (Message 1 of 4)
+    P3->>P1: 9. EAPOL - Key (Message 2 of 4)
+    P1->>P3: 10. EAPOL - Key (Message 3 of 4)
+    P3->>P1: 11. EAPOL - Key (Message 4 of 4)
+    P3->>P2: 12. 802.11 - QoS Data (зашифровано)
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 00:00:5e:00:53:01 | Broadcast | 802.11 | Beacon, SSID "HomeNet" | 279 B |
-| 2 | 0.035s | 00:00:5e:00:53:10 | Broadcast | 802.11 | Probe Request, any SSID | 134 B |
-| 3 | 0.036s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | 802.11 | Probe Response, SSID "HomeNet" | 267 B |
-| 4 | 0.050s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | 802.11 | Authentication (Open System), 1 of 2 | 30 B |
-| 5 | 0.051s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | 802.11 | Authentication (Open System), 2 of 2 | 30 B |
-| 6 | 0.052s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | 802.11 | Association Request, SSID "HomeNet" | 155 B |
-| 7 | 0.054s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | 802.11 | Association Response, AID 1 | 200 B |
-| 8 | 0.060s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAPOL | Key (Message 1 of 4) | 133 B |
-| 9 | 0.063s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAPOL | Key (Message 2 of 4) | 155 B |
-| 10 | 0.065s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAPOL | Key (Message 3 of 4) | 189 B |
-| 11 | 0.066s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAPOL | Key (Message 4 of 4) | 133 B |
-| 12 | 0.080s | 00:00:5e:00:53:10 | Broadcast | 802.11 | QoS Data (зашифровано) | 378 B |
+| 1 | 0.000s | `00:00:5e:00:53:01` | Broadcast | 802.11 | Beacon, SSID "HomeNet" | 279 B |
+| 2 | 0.035s | `00:00:5e:00:53:10` | Broadcast | 802.11 | Probe Request, any SSID | 134 B |
+| 3 | 0.036s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | 802.11 | Probe Response, SSID "HomeNet" | 267 B |
+| 4 | 0.050s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | 802.11 | Authentication (Open System), 1 of 2 | 30 B |
+| 5 | 0.051s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | 802.11 | Authentication (Open System), 2 of 2 | 30 B |
+| 6 | 0.052s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | 802.11 | Association Request, SSID "HomeNet" | 155 B |
+| 7 | 0.054s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | 802.11 | Association Response, AID 1 | 200 B |
+| 8 | 0.060s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAPOL | Key (Message 1 of 4) | 133 B |
+| 9 | 0.063s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAPOL | Key (Message 2 of 4) | 155 B |
+| 10 | 0.065s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAPOL | Key (Message 3 of 4) | 189 B |
+| 11 | 0.066s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAPOL | Key (Message 4 of 4) | 133 B |
+| 12 | 0.080s | `00:00:5e:00:53:10` | Broadcast | 802.11 | QoS Data (зашифровано) | 378 B |
 
 ## Связанные протоколы
 

@@ -73,21 +73,43 @@ Beacon похож на WPA2, но с двумя изменениями в эле
 - Режим WPA2/3: устройства WPA2 под угрозой
 - Ещё надёжнее: WPA3-Enterprise (192 бита)
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as 00:00:5e:00:53:01
+    participant P2 as Все (broadcast)
+    participant P3 as 00:00:5e:00:53:10
+    P1->>P2: 1. 802.11 - Beacon, SSID "HomeNet"
+    P3->>P1: 2. 802.11 - Authentication (SAE), Commit
+    P1->>P3: 3. 802.11 - Authentication (SAE), Commit
+    P3->>P1: 4. 802.11 - Authentication (SAE), Confirm
+    P1->>P3: 5. 802.11 - Authentication (SAE), Confirm
+    P3->>P1: 6. 802.11 - Association Request, SSID "HomeNet"
+    P1->>P3: 7. 802.11 - Association Response, AID 1
+    P1->>P3: 8. EAPOL - Key (Message 1 of 4)
+    P3->>P1: 9. EAPOL - Key (Message 2 of 4)
+    P1->>P3: 10. EAPOL - Key (Message 3 of 4)
+    P3->>P1: 11. EAPOL - Key (Message 4 of 4)
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 00:00:5e:00:53:01 | Broadcast | 802.11 | Beacon, SSID "HomeNet" | 279 B |
-| 2 | 0.040s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | 802.11 | Authentication (SAE), Commit | 128 B |
-| 3 | 0.043s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | 802.11 | Authentication (SAE), Commit | 128 B |
-| 4 | 0.046s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | 802.11 | Authentication (SAE), Confirm | 64 B |
-| 5 | 0.048s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | 802.11 | Authentication (SAE), Confirm | 64 B |
-| 6 | 0.050s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | 802.11 | Association Request, SSID "HomeNet" | 155 B |
-| 7 | 0.052s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | 802.11 | Association Response, AID 1 | 200 B |
-| 8 | 0.055s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAPOL | Key (Message 1 of 4) | 133 B |
-| 9 | 0.058s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAPOL | Key (Message 2 of 4) | 155 B |
-| 10 | 0.060s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAPOL | Key (Message 3 of 4) | 221 B |
-| 11 | 0.061s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAPOL | Key (Message 4 of 4) | 133 B |
+| 1 | 0.000s | `00:00:5e:00:53:01` | Broadcast | 802.11 | Beacon, SSID "HomeNet" | 279 B |
+| 2 | 0.040s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | 802.11 | Authentication (SAE), Commit | 128 B |
+| 3 | 0.043s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | 802.11 | Authentication (SAE), Commit | 128 B |
+| 4 | 0.046s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | 802.11 | Authentication (SAE), Confirm | 64 B |
+| 5 | 0.048s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | 802.11 | Authentication (SAE), Confirm | 64 B |
+| 6 | 0.050s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | 802.11 | Association Request, SSID "HomeNet" | 155 B |
+| 7 | 0.052s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | 802.11 | Association Response, AID 1 | 200 B |
+| 8 | 0.055s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAPOL | Key (Message 1 of 4) | 133 B |
+| 9 | 0.058s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAPOL | Key (Message 2 of 4) | 155 B |
+| 10 | 0.060s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAPOL | Key (Message 3 of 4) | 221 B |
+| 11 | 0.061s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAPOL | Key (Message 4 of 4) | 133 B |
 
 ## Связанные протоколы
 

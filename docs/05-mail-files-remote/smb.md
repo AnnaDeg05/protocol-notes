@@ -107,28 +107,54 @@ CLOSE возвращает file ID; соединение остаётся отк
 - SMB1: отключён, старый, небезопасный
 - Порт 445: никогда не открывать в интернет
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as 192.168.1.20
+    P1->>P2: 1. TCP - 50532 → 445 [SYN] Seq=0
+    P2->>P1: 2. TCP - 445 → 50532 [SYN, ACK] Seq=0 Ack=1
+    P1->>P2: 3. TCP - 50532 → 445 [ACK] Seq=1 Ack=1
+    P1->>P2: 4. SMB2 - Negotiate Protocol Request
+    P2->>P1: 5. SMB2 - Negotiate Protocol Response
+    P1->>P2: 6. SMB2 - Session Setup Request, NTLMSSP_NEGOTIATE
+    P2->>P1: 7. SMB2 - Session Setup Response, NTLMSSP_CHALLENGE
+    P1->>P2: 8. SMB2 - Session Setup Request, NTLMSSP_AUTH, User: \alex
+    P2->>P1: 9. SMB2 - Session Setup Response
+    P1->>P2: 10. SMB2 - Tree Connect Request Tree: \\nas\Documents
+    P2->>P1: 11. SMB2 - Tree Connect Response
+    P1->>P2: 12. SMB2 - Create Request File: report.pdf
+    P2->>P1: 13. SMB2 - Create Response File: report.pdf
+    P1->>P2: 14. SMB2 - Read Request Len:245760 Off:0 File: report.pdf
+    P2->>P1: 15. SMB2 - Read Response, 169 сегментов
+    P1->>P2: 16. SMB2 - Close Request File: report.pdf
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 17 пакетов; ниже приведены пакеты 1–16 (пакет 17 — ответ на закрытие файла).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 192.168.1.20 | TCP | 50532 → 445 [SYN] Seq=0 | 66 B |
-| 2 | 0.001s | 192.168.1.20 | 192.168.1.10 | TCP | 445 → 50532 [SYN, ACK] Seq=0 Ack=1 | 66 B |
-| 3 | 0.002s | 192.168.1.10 | 192.168.1.20 | TCP | 50532 → 445 [ACK] Seq=1 Ack=1 | 60 B |
-| 4 | 0.002s | 192.168.1.10 | 192.168.1.20 | SMB2 | Negotiate Protocol Request | 272 B |
-| 5 | 0.004s | 192.168.1.20 | 192.168.1.10 | SMB2 | Negotiate Protocol Response | 342 B |
-| 6 | 0.006s | 192.168.1.10 | 192.168.1.20 | SMB2 | Session Setup Request, NTLMSSP_NEGOTIATE | 220 B |
-| 7 | 0.008s | 192.168.1.20 | 192.168.1.10 | SMB2 | Session Setup Response, NTLMSSP_CHALLENGE | 321 B |
-| 8 | 0.010s | 192.168.1.10 | 192.168.1.20 | SMB2 | Session Setup Request, NTLMSSP_AUTH, User: \alex | 723 B |
-| 9 | 0.013s | 192.168.1.20 | 192.168.1.10 | SMB2 | Session Setup Response | 139 B |
-| 10 | 0.015s | 192.168.1.10 | 192.168.1.20 | SMB2 | Tree Connect Request Tree: \\nas\Documents | 160 B |
-| 11 | 0.017s | 192.168.1.20 | 192.168.1.10 | SMB2 | Tree Connect Response | 138 B |
-| 12 | 0.019s | 192.168.1.10 | 192.168.1.20 | SMB2 | Create Request File: report.pdf | 198 B |
-| 13 | 0.021s | 192.168.1.20 | 192.168.1.10 | SMB2 | Create Response File: report.pdf | 210 B |
-| 14 | 0.023s | 192.168.1.10 | 192.168.1.20 | SMB2 | Read Request Len:245760 Off:0 File: report.pdf | 171 B |
-| 15 | 0.025s | 192.168.1.20 | 192.168.1.10 | SMB2 | Read Response, 169 сегментов | 249.0 KB |
-| 16 | 0.030s | 192.168.1.10 | 192.168.1.20 | SMB2 | Close Request File: report.pdf | 146 B |
+| 1 | 0.000s | `192.168.1.10` | `192.168.1.20` | TCP | 50532 → 445 [SYN] Seq=0 | 66 B |
+| 2 | 0.001s | `192.168.1.20` | `192.168.1.10` | TCP | 445 → 50532 [SYN, ACK] Seq=0 Ack=1 | 66 B |
+| 3 | 0.002s | `192.168.1.10` | `192.168.1.20` | TCP | 50532 → 445 [ACK] Seq=1 Ack=1 | 60 B |
+| 4 | 0.002s | `192.168.1.10` | `192.168.1.20` | SMB2 | Negotiate Protocol Request | 272 B |
+| 5 | 0.004s | `192.168.1.20` | `192.168.1.10` | SMB2 | Negotiate Protocol Response | 342 B |
+| 6 | 0.006s | `192.168.1.10` | `192.168.1.20` | SMB2 | Session Setup Request, NTLMSSP_NEGOTIATE | 220 B |
+| 7 | 0.008s | `192.168.1.20` | `192.168.1.10` | SMB2 | Session Setup Response, NTLMSSP_CHALLENGE | 321 B |
+| 8 | 0.010s | `192.168.1.10` | `192.168.1.20` | SMB2 | Session Setup Request, NTLMSSP_AUTH, User: \alex | 723 B |
+| 9 | 0.013s | `192.168.1.20` | `192.168.1.10` | SMB2 | Session Setup Response | 139 B |
+| 10 | 0.015s | `192.168.1.10` | `192.168.1.20` | SMB2 | Tree Connect Request Tree: \\nas\Documents | 160 B |
+| 11 | 0.017s | `192.168.1.20` | `192.168.1.10` | SMB2 | Tree Connect Response | 138 B |
+| 12 | 0.019s | `192.168.1.10` | `192.168.1.20` | SMB2 | Create Request File: report.pdf | 198 B |
+| 13 | 0.021s | `192.168.1.20` | `192.168.1.10` | SMB2 | Create Response File: report.pdf | 210 B |
+| 14 | 0.023s | `192.168.1.10` | `192.168.1.20` | SMB2 | Read Request Len:245760 Off:0 File: report.pdf | 171 B |
+| 15 | 0.025s | `192.168.1.20` | `192.168.1.10` | SMB2 | Read Response, 169 сегментов | 249.0 KB |
+| 16 | 0.030s | `192.168.1.10` | `192.168.1.20` | SMB2 | Close Request File: report.pdf | 146 B |
 
 ## Связанные протоколы
 

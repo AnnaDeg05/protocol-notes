@@ -80,16 +80,36 @@ Link-local адреса не выходят в интернет. Ноутбук 
 - Входящие: блокирует межсетевой экран
 - DHCPv6: необязателен (флаги M, O)
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as ::
+    participant P2 as ff02::1:ffb0:7c13
+    participant P3 as fe80::8d2e:4f61:a9b0:7c13
+    participant P4 as ff02::2
+    participant P5 as fe80::1
+    participant P6 as ff02::1
+    P1->>P2: 1. ICMPv6 - Neighbor Solicitation for fe80::8d2e:4f61:a9b0:7c13
+    P3->>P4: 2. ICMPv6 - Router Solicitation from 00:00:5e:00:53:10
+    P5->>P6: 3. ICMPv6 - Router Advertisement from 00:00:5e:00:53:01
+    P1->>P2: 4. ICMPv6 - Neighbor Solicitation for 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13
+    P5->>P2: 5. ICMPv6 - Neighbor Solicitation for 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 from 
+    P3->>P5: 6. ICMPv6 - Neighbor Advertisement 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 (sol, ov
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
 | 1 | 0.000s | `::` | `ff02::1:ffb0:7c13` | ICMPv6 | Neighbor Solicitation for fe80::8d2e:4f61:a9b0:7c13 | 78 B |
-| 2 | 1.010s | `fe80::8d2e:4f61:a9b0:7c13` | `ff02::2` | ICMPv6 | Router Solicitation from 00:00:5e:00:53:10 | 70 B |
-| 3 | 1.012s | `fe80::1` | `ff02::1` | ICMPv6 | Router Advertisement from 00:00:5e:00:53:01 | 142 B |
+| 2 | 1.010s | `fe80::8d2e:4f61:a9b0:7c13` | `ff02::2` | ICMPv6 | Router Solicitation from `00:00:5e:00:53:10` | 70 B |
+| 3 | 1.012s | `fe80::1` | `ff02::1` | ICMPv6 | Router Advertisement from `00:00:5e:00:53:01` | 142 B |
 | 4 | 1.020s | `::` | `ff02::1:ffb0:7c13` | ICMPv6 | Neighbor Solicitation for 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 | 78 B |
-| 5 | 2.500s | `fe80::1` | `ff02::1:ffb0:7c13` | ICMPv6 | Neighbor Solicitation for 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 from 00:00:5e:00:53:01 | 86 B |
-| 6 | 2.502s | `fe80::8d2e:4f61:a9b0:7c13` | `fe80::1` | ICMPv6 | Neighbor Advertisement 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 (sol, ovr) is at 00:00:5e:00:53:10 | 86 B |
+| 5 | 2.500s | `fe80::1` | `ff02::1:ffb0:7c13` | ICMPv6 | Neighbor Solicitation for 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 from `00:00:5e:00:53:01` | 86 B |
+| 6 | 2.502s | `fe80::8d2e:4f61:a9b0:7c13` | `fe80::1` | ICMPv6 | Neighbor Advertisement 2001:db8:1234:5678:8d2e:4f61:a9b0:7c13 (sol, ovr) is at `00:00:5e:00:53:10` | 86 B |
 
 ## Связанные протоколы
 

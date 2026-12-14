@@ -84,21 +84,42 @@ ICMP — способ, которым сеть сообщает о пробле�
 - Другие коды: 0 — сеть, 1 — узел, 4 — слишком большой
 - Межсетевые экраны: часто вместо этого молчат
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as Сервер 203.0.113.10
+    participant P3 as Маршрутизатор 192.168.1.1
+    participant P4 as 198.51.100.1
+    P1->>P2: 1. ICMP - Echo (ping) request id=0x0001, seq=1, ttl=128
+    P2->>P1: 2. ICMP - Echo (ping) reply id=0x0001, seq=1, ttl=52
+    P1->>P2: 3. ICMP - Echo (ping) request id=0x0001, seq=2, ttl=1
+    P3->>P1: 4. ICMP - Time-to-live exceeded (in transit)
+    P1->>P2: 5. ICMP - Echo (ping) request id=0x0001, seq=3, ttl=2
+    P4->>P1: 6. ICMP - Time-to-live exceeded (in transit)
+    P1->>P2: 7. ICMP - Echo (ping) request id=0x0001, seq=4, ttl=13
+    P2->>P1: 8. ICMP - Echo (ping) reply id=0x0001, seq=4, ttl=52
+    P1->>P2: 9. UDP - 52500 → 9999 Len=18
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 10 пакетов; ниже приведены пакеты 1–9 (пакет 10 — завершающий ответ об ошибке порта).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 203.0.113.10 | ICMP | Echo (ping) request id=0x0001, seq=1, ttl=128 | 74 B |
-| 2 | 0.017s | 203.0.113.10 | 192.168.1.10 | ICMP | Echo (ping) reply id=0x0001, seq=1, ttl=52 | 74 B |
-| 3 | 1.000s | 192.168.1.10 | 203.0.113.10 | ICMP | Echo (ping) request id=0x0001, seq=2, ttl=1 | 74 B |
-| 4 | 1.001s | 192.168.1.1 | 192.168.1.10 | ICMP | Time-to-live exceeded (in transit) | 102 B |
-| 5 | 2.000s | 192.168.1.10 | 203.0.113.10 | ICMP | Echo (ping) request id=0x0001, seq=3, ttl=2 | 74 B |
-| 6 | 2.005s | 198.51.100.1 | 192.168.1.10 | ICMP | Time-to-live exceeded (in transit) | 70 B |
-| 7 | 3.000s | 192.168.1.10 | 203.0.113.10 | ICMP | Echo (ping) request id=0x0001, seq=4, ttl=13 | 74 B |
-| 8 | 3.017s | 203.0.113.10 | 192.168.1.10 | ICMP | Echo (ping) reply id=0x0001, seq=4, ttl=52 | 74 B |
-| 9 | 4.000s | 192.168.1.10 | 203.0.113.10 | UDP | 52500 → 9999 Len=18 | 60 B |
+| 1 | 0.000s | `192.168.1.10` | `203.0.113.10` | ICMP | Echo (ping) request id=0x0001, seq=1, ttl=128 | 74 B |
+| 2 | 0.017s | `203.0.113.10` | `192.168.1.10` | ICMP | Echo (ping) reply id=0x0001, seq=1, ttl=52 | 74 B |
+| 3 | 1.000s | `192.168.1.10` | `203.0.113.10` | ICMP | Echo (ping) request id=0x0001, seq=2, ttl=1 | 74 B |
+| 4 | 1.001s | `192.168.1.1` | `192.168.1.10` | ICMP | Time-to-live exceeded (in transit) | 102 B |
+| 5 | 2.000s | `192.168.1.10` | `203.0.113.10` | ICMP | Echo (ping) request id=0x0001, seq=3, ttl=2 | 74 B |
+| 6 | 2.005s | `198.51.100.1` | `192.168.1.10` | ICMP | Time-to-live exceeded (in transit) | 70 B |
+| 7 | 3.000s | `192.168.1.10` | `203.0.113.10` | ICMP | Echo (ping) request id=0x0001, seq=4, ttl=13 | 74 B |
+| 8 | 3.017s | `203.0.113.10` | `192.168.1.10` | ICMP | Echo (ping) reply id=0x0001, seq=4, ttl=52 | 74 B |
+| 9 | 4.000s | `192.168.1.10` | `203.0.113.10` | UDP | 52500 → 9999 Len=18 | 60 B |
 
 ## Связанные протоколы
 

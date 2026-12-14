@@ -105,30 +105,62 @@ Sam принимает звонок. Браузер Sam отвечает сво�
 - Запасной путь: ретранслятор TURN (зашифровано)
 - Групповые звонки: обычно через SFU
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as Сервер 203.0.113.10
+    participant P3 as STUN-сервер 192.0.2.19
+    participant P4 as Собеседник 198.51.100.200
+    P1->>P2: 1. TLSv1.3 - Application Data (WebSocket: join)
+    P2->>P1: 2. TLSv1.3 - Application Data (WebSocket: peer)
+    P1->>P3: 3. STUN - Binding Request
+    P3->>P1: 4. STUN - Binding Success Response XOR-MAPPED-ADDRESS: 198.51.100.7:61022
+    P1->>P2: 5. TLSv1.3 - Application Data (WebSocket: offer), 4 сегмента
+    P2->>P4: 6. TLSv1.3 - Application Data (WebSocket: offer), 4 сегмента
+    P4->>P2: 7. TLSv1.3 - Application Data (WebSocket: answer), 3 сегмента
+    P2->>P1: 8. TLSv1.3 - Application Data (WebSocket: answer), 3 сегмента
+    P1->>P4: 9. STUN - Binding Request user: q7Rz:Hk2w
+    P4->>P1: 10. STUN - Binding Success Response XOR-MAPPED-ADDRESS: 198.51.100.7:61022
+    P4->>P1: 11. DTLSv1.2 - Client Hello
+    P1->>P4: 12. DTLSv1.2 - Server Hello, Certificate, Key Exchange, Cert Request, Hello Done
+    P4->>P1: 13. DTLSv1.2 - Certificate, Key Exchange, Cert Verify, Change Cipher Spec, Finished
+    P1->>P4: 14. DTLSv1.2 - Change Cipher Spec, Finished
+    P1->>P4: 15. SRTP - PT=111, SSRC=0x5D2E81A4, Seq=9021, Time=416820
+    P1->>P4: 16. SRTP - PT=111, SSRC=0x5D2E81A4, Seq=9022, Time=417780
+    P1->>P4: 17. SRTP - PT=111, SSRC=0x5D2E81A4, Seq=9023, Time=418740
+    P4->>P1: 18. SRTP - PT=96, SSRC=0x1B7C3F90, Seq=30117, Time=2286000
+    P4->>P1: 19. SRTP - PT=96, SSRC=0x1B7C3F90, Seq=30118, Time=2286000
+    P4->>P1: 20. SRTP - PT=96, SSRC=0x1B7C3F90, Seq=30119, Time=2286000, Mark
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 203.0.113.10 | TLSv1.3 | Application Data (WebSocket: join) | 109 B |
-| 2 | 0.018s | 203.0.113.10 | 192.168.1.10 | TLSv1.3 | Application Data (WebSocket: peer) | 106 B |
-| 3 | 0.040s | 192.168.1.10 | 192.0.2.19 | STUN | Binding Request | 62 B |
-| 4 | 0.050s | 192.0.2.19 | 192.168.1.10 | STUN | Binding Success Response XOR-MAPPED-ADDRESS: 198.51.100.7:61022 | 74 B |
-| 5 | 0.070s | 192.168.1.10 | 203.0.113.10 | TLSv1.3 | Application Data (WebSocket: offer), 4 сегмента | 4.9 KB |
-| 6 | 0.088s | 203.0.113.10 | 198.51.100.200 | TLSv1.3 | Application Data (WebSocket: offer), 4 сегмента | 4.9 KB |
-| 7 | 2.400s | 198.51.100.200 | 203.0.113.10 | TLSv1.3 | Application Data (WebSocket: answer), 3 сегмента | 3.1 KB |
-| 8 | 2.421s | 203.0.113.10 | 192.168.1.10 | TLSv1.3 | Application Data (WebSocket: answer), 3 сегмента | 3.0 KB |
-| 9 | 2.440s | 192.168.1.10 | 198.51.100.200 | STUN | Binding Request user: q7Rz:Hk2w | 130 B |
-| 10 | 2.466s | 198.51.100.200 | 192.168.1.10 | STUN | Binding Success Response XOR-MAPPED-ADDRESS: 198.51.100.7:61022 | 106 B |
-| 11 | 2.470s | 198.51.100.200 | 192.168.1.10 | DTLSv1.2 | Client Hello | 218 B |
-| 12 | 2.497s | 192.168.1.10 | 198.51.100.200 | DTLSv1.2 | Server Hello, Certificate, Key Exchange, Cert Request, Hello Done | 714 B |
-| 13 | 2.530s | 198.51.100.200 | 192.168.1.10 | DTLSv1.2 | Certificate, Key Exchange, Cert Verify, Change Cipher Spec, Finished | 622 B |
-| 14 | 2.557s | 192.168.1.10 | 198.51.100.200 | DTLSv1.2 | Change Cipher Spec, Finished | 117 B |
-| 15 | 2.590s | 192.168.1.10 | 198.51.100.200 | SRTP | PT=111, SSRC=0x5D2E81A4, Seq=9021, Time=416820 | 144 B |
-| 16 | 2.610s | 192.168.1.10 | 198.51.100.200 | SRTP | PT=111, SSRC=0x5D2E81A4, Seq=9022, Time=417780 | 144 B |
-| 17 | 2.630s | 192.168.1.10 | 198.51.100.200 | SRTP | PT=111, SSRC=0x5D2E81A4, Seq=9023, Time=418740 | 144 B |
-| 18 | 2.660s | 198.51.100.200 | 192.168.1.10 | SRTP | PT=96, SSRC=0x1B7C3F90, Seq=30117, Time=2286000 | 1182 B |
-| 19 | 2.662s | 198.51.100.200 | 192.168.1.10 | SRTP | PT=96, SSRC=0x1B7C3F90, Seq=30118, Time=2286000 | 1182 B |
-| 20 | 2.664s | 198.51.100.200 | 192.168.1.10 | SRTP | PT=96, SSRC=0x1B7C3F90, Seq=30119, Time=2286000, Mark | 812 B |
+| 1 | 0.000s | `192.168.1.10` | `203.0.113.10` | TLSv1.3 | Application Data (WebSocket: join) | 109 B |
+| 2 | 0.018s | `203.0.113.10` | `192.168.1.10` | TLSv1.3 | Application Data (WebSocket: peer) | 106 B |
+| 3 | 0.040s | `192.168.1.10` | `192.0.2.19` | STUN | Binding Request | 62 B |
+| 4 | 0.050s | `192.0.2.19` | `192.168.1.10` | STUN | Binding Success Response XOR-MAPPED-ADDRESS: `198.51.100.7:61022` | 74 B |
+| 5 | 0.070s | `192.168.1.10` | `203.0.113.10` | TLSv1.3 | Application Data (WebSocket: offer), 4 сегмента | 4.9 KB |
+| 6 | 0.088s | `203.0.113.10` | `198.51.100.200` | TLSv1.3 | Application Data (WebSocket: offer), 4 сегмента | 4.9 KB |
+| 7 | 2.400s | `198.51.100.200` | `203.0.113.10` | TLSv1.3 | Application Data (WebSocket: answer), 3 сегмента | 3.1 KB |
+| 8 | 2.421s | `203.0.113.10` | `192.168.1.10` | TLSv1.3 | Application Data (WebSocket: answer), 3 сегмента | 3.0 KB |
+| 9 | 2.440s | `192.168.1.10` | `198.51.100.200` | STUN | Binding Request user: q7Rz:Hk2w | 130 B |
+| 10 | 2.466s | `198.51.100.200` | `192.168.1.10` | STUN | Binding Success Response XOR-MAPPED-ADDRESS: `198.51.100.7:61022` | 106 B |
+| 11 | 2.470s | `198.51.100.200` | `192.168.1.10` | DTLSv1.2 | Client Hello | 218 B |
+| 12 | 2.497s | `192.168.1.10` | `198.51.100.200` | DTLSv1.2 | Server Hello, Certificate, Key Exchange, Cert Request, Hello Done | 714 B |
+| 13 | 2.530s | `198.51.100.200` | `192.168.1.10` | DTLSv1.2 | Certificate, Key Exchange, Cert Verify, Change Cipher Spec, Finished | 622 B |
+| 14 | 2.557s | `192.168.1.10` | `198.51.100.200` | DTLSv1.2 | Change Cipher Spec, Finished | 117 B |
+| 15 | 2.590s | `192.168.1.10` | `198.51.100.200` | SRTP | PT=111, SSRC=0x5D2E81A4, Seq=9021, Time=416820 | 144 B |
+| 16 | 2.610s | `192.168.1.10` | `198.51.100.200` | SRTP | PT=111, SSRC=0x5D2E81A4, Seq=9022, Time=417780 | 144 B |
+| 17 | 2.630s | `192.168.1.10` | `198.51.100.200` | SRTP | PT=111, SSRC=0x5D2E81A4, Seq=9023, Time=418740 | 144 B |
+| 18 | 2.660s | `198.51.100.200` | `192.168.1.10` | SRTP | PT=96, SSRC=0x1B7C3F90, Seq=30117, Time=2286000 | 1182 B |
+| 19 | 2.662s | `198.51.100.200` | `192.168.1.10` | SRTP | PT=96, SSRC=0x1B7C3F90, Seq=30118, Time=2286000 | 1182 B |
+| 20 | 2.664s | `198.51.100.200` | `192.168.1.10` | SRTP | PT=96, SSRC=0x1B7C3F90, Seq=30119, Time=2286000, Mark | 812 B |
 
 ## Связанные протоколы
 

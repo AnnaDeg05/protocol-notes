@@ -106,64 +106,31 @@
 - Ключи: у каждого пользователя свои
 - eduroam: вход передаётся домой
 
-## Диаграмма обмена
-
-```mermaid
-sequenceDiagram
-    participant P1 as 00:00:5e:00:53:01
-    participant P2 as 00:00:5e:00:53:10
-    participant P3 as 192.168.1.2
-    participant P4 as 192.168.1.20
-    P1->>P2: 1. EAP - Request, Identity
-    P2->>P1: 2. EAP - Response, Identity
-    P3->>P4: 3. RADIUS - Access-Request id=81
-    P4->>P3: 4. RADIUS - Access-Challenge id=81
-    P1->>P2: 5. EAP - Request, TLS EAP (EAP-TLS)
-    P2->>P1: 6. EAP - Response, TLS EAP: Client Hello
-    P3->>P4: 7. RADIUS - Access-Request id=82: Client Hello
-    P4->>P3: 8. RADIUS - Access-Challenge id=82: Server Hello, сертификат
-    P1->>P2: 9. EAP - Request, TLS EAP: Server Hello, зашифрованное рукопожатие
-    P2->>P1: 10. EAP - Response, TLS EAP: зашифрованное рукопожатие
-    P3->>P4: 11. RADIUS - Access-Request id=83: зашифрованное рукопожатие
-    P4->>P3: 12. RADIUS - Access-Challenge id=83
-    P1->>P2: 13. EAP - Request, TLS EAP: Application Data
-    P2->>P1: 14. EAP - Response, TLS EAP (EAP-TLS)
-    P3->>P4: 15. RADIUS - Access-Request id=84
-    P4->>P3: 16. RADIUS - Access-Accept id=84
-    P1->>P2: 17. EAP - Success
-    P1->>P2: 18. EAPOL - Key (Message 1 of 4)
-    P2->>P1: 19. EAPOL - Key (Message 2 of 4)
-    P1->>P2: 20. EAPOL - Key (Message 3 of 4)
-    P2->>P1: 21. EAPOL - Key (Message 4 of 4)
-```
-
-Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
-
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAP | Request, Identity | 43 B |
-| 2 | 0.004s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAP | Response, Identity | 59 B |
-| 3 | 0.006s | `192.168.1.2` | `192.168.1.20` | RADIUS | Access-Request id=81 | 190 B |
-| 4 | 0.008s | `192.168.1.20` | `192.168.1.2` | RADIUS | Access-Challenge id=81 | 106 B |
-| 5 | 0.009s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAP | Request, TLS EAP (EAP-TLS) | 44 B |
-| 6 | 0.012s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAP | Response, TLS EAP: Client Hello | 261 B |
-| 7 | 0.014s | `192.168.1.2` | `192.168.1.20` | RADIUS | Access-Request id=82: Client Hello | 410 B |
-| 8 | 0.019s | `192.168.1.20` | `192.168.1.2` | RADIUS | Access-Challenge id=82: Server Hello, сертификат | 1114 B |
-| 9 | 0.020s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAP | Request, TLS EAP: Server Hello, зашифрованное рукопожатие | 1046 B |
-| 10 | 0.048s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAP | Response, TLS EAP: зашифрованное рукопожатие | 860 B |
-| 11 | 0.050s | `192.168.1.2` | `192.168.1.20` | RADIUS | Access-Request id=83: зашифрованное рукопожатие | 1015 B |
-| 12 | 0.056s | `192.168.1.20` | `192.168.1.2` | RADIUS | Access-Challenge id=83 | 133 B |
-| 13 | 0.057s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAP | Request, TLS EAP: Application Data | 71 B |
-| 14 | 0.060s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAP | Response, TLS EAP (EAP-TLS) | 44 B |
-| 15 | 0.062s | `192.168.1.2` | `192.168.1.20` | RADIUS | Access-Request id=84 | 193 B |
-| 16 | 0.065s | `192.168.1.20` | `192.168.1.2` | RADIUS | Access-Accept id=84 | 218 B |
-| 17 | 0.066s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAP | Success | 42 B |
-| 18 | 0.068s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAPOL | Key (Message 1 of 4) | 133 B |
-| 19 | 0.071s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAPOL | Key (Message 2 of 4) | 155 B |
-| 20 | 0.073s | `00:00:5e:00:53:01` | `00:00:5e:00:53:10` | EAPOL | Key (Message 3 of 4) | 189 B |
-| 21 | 0.075s | `00:00:5e:00:53:10` | `00:00:5e:00:53:01` | EAPOL | Key (Message 4 of 4) | 133 B |
+| 1 | 0.000s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAP | Request, Identity | 43 B |
+| 2 | 0.004s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAP | Response, Identity | 59 B |
+| 3 | 0.006s | 192.168.1.2 | 192.168.1.20 | RADIUS | Access-Request id=81 | 190 B |
+| 4 | 0.008s | 192.168.1.20 | 192.168.1.2 | RADIUS | Access-Challenge id=81 | 106 B |
+| 5 | 0.009s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAP | Request, TLS EAP (EAP-TLS) | 44 B |
+| 6 | 0.012s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAP | Response, TLS EAP: Client Hello | 261 B |
+| 7 | 0.014s | 192.168.1.2 | 192.168.1.20 | RADIUS | Access-Request id=82: Client Hello | 410 B |
+| 8 | 0.019s | 192.168.1.20 | 192.168.1.2 | RADIUS | Access-Challenge id=82: Server Hello, сертификат | 1114 B |
+| 9 | 0.020s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAP | Request, TLS EAP: Server Hello, зашифрованное рукопожатие | 1046 B |
+| 10 | 0.048s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAP | Response, TLS EAP: зашифрованное рукопожатие | 860 B |
+| 11 | 0.050s | 192.168.1.2 | 192.168.1.20 | RADIUS | Access-Request id=83: зашифрованное рукопожатие | 1015 B |
+| 12 | 0.056s | 192.168.1.20 | 192.168.1.2 | RADIUS | Access-Challenge id=83 | 133 B |
+| 13 | 0.057s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAP | Request, TLS EAP: Application Data | 71 B |
+| 14 | 0.060s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAP | Response, TLS EAP (EAP-TLS) | 44 B |
+| 15 | 0.062s | 192.168.1.2 | 192.168.1.20 | RADIUS | Access-Request id=84 | 193 B |
+| 16 | 0.065s | 192.168.1.20 | 192.168.1.2 | RADIUS | Access-Accept id=84 | 218 B |
+| 17 | 0.066s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAP | Success | 42 B |
+| 18 | 0.068s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAPOL | Key (Message 1 of 4) | 133 B |
+| 19 | 0.071s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAPOL | Key (Message 2 of 4) | 155 B |
+| 20 | 0.073s | 00:00:5e:00:53:01 | 00:00:5e:00:53:10 | EAPOL | Key (Message 3 of 4) | 189 B |
+| 21 | 0.075s | 00:00:5e:00:53:10 | 00:00:5e:00:53:01 | EAPOL | Key (Message 4 of 4) | 133 B |
 
 ## Связанные протоколы
 

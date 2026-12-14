@@ -2,16 +2,33 @@
 
 Протоколы сгруппированы по уровню, указанному на сайте-источнике.
 
-## ?
-- [Captive Portal](../docs/04-link-wifi/captive-portal.md)
-- [TLS/SSL](../docs/07-security-tunnels/tls.md)
-
 ## Канальный (2)
 - [Ethernet](../docs/04-link-wifi/ethernet.md)
 - [PPPoE](../docs/04-link-wifi/pppoe.md)
 - [Wi-Fi](../docs/04-link-wifi/wifi.md)
 - [WPA3](../docs/04-link-wifi/wpa3.md)
 - [RADIUS](../docs/04-link-wifi/radius.md)
+
+## Сетевой (3)
+- [IP](../docs/02-transport-network/ip.md)
+- [IPv6](../docs/02-transport-network/ipv6.md)
+- [ICMP](../docs/02-transport-network/icmp.md)
+- [IGMP](../docs/02-transport-network/igmp.md)
+- [WireGuard](../docs/07-security-tunnels/wireguard.md)
+- [IPsec](../docs/07-security-tunnels/ipsec.md)
+
+## Транспортный (4)
+- [QUIC](../docs/02-transport-network/quic.md)
+- [TCP](../docs/02-transport-network/tcp.md)
+- [UDP](../docs/02-transport-network/udp.md)
+
+## Сеансовый (5)
+- [SOCKS5](../docs/07-security-tunnels/socks5.md)
+
+## Представительский (6)
+Уровень указан как «часто относят к 6»: TLS работает между TCP и приложением.
+
+- [TLS/SSL](../docs/07-security-tunnels/tls.md)
 
 ## Прикладной (7)
 - [HTTP](../docs/01-web/http.md)
@@ -39,18 +56,7 @@
 ## Прикладной (HTTP поверх TLS)
 - [HTTPS](../docs/01-web/https.md)
 
-## Сеансовый (5)
-- [SOCKS5](../docs/07-security-tunnels/socks5.md)
+## Уровень не указан
+В источнике уровень для этого протокола не назван.
 
-## Сетевой (3)
-- [IP](../docs/02-transport-network/ip.md)
-- [IPv6](../docs/02-transport-network/ipv6.md)
-- [ICMP](../docs/02-transport-network/icmp.md)
-- [IGMP](../docs/02-transport-network/igmp.md)
-- [WireGuard](../docs/07-security-tunnels/wireguard.md)
-- [IPsec](../docs/07-security-tunnels/ipsec.md)
-
-## Транспортный (4)
-- [QUIC](../docs/02-transport-network/quic.md)
-- [TCP](../docs/02-transport-network/tcp.md)
-- [UDP](../docs/02-transport-network/udp.md)
+- [Captive Portal](../docs/04-link-wifi/captive-portal.md)

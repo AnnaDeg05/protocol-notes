@@ -167,7 +167,6 @@ sequenceDiagram
 - [UDP](../02-transport-network/udp.md) — медиа идут по UDP.
 - [TLS/SSL](../07-security-tunnels/tls.md) — сигнализация идёт в TLS; DTLS — TLS для UDP.
 - [WebSocket](../01-web/websocket.md) — канал сигнализации к серверу.
-- [NAT](../02-transport-network/nat.md) — ICE и STUN проходят через NAT.
 - [SIP](sip.md) — другой способ установить звонок.
 
 ## Источник

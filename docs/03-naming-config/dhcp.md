@@ -80,17 +80,34 @@ DHCP-сервер маршрутизатора выбирает свободны
 - Кому: маршрутизатор (unicast)
 - Если нет ответа: широковещательно на 87.5% (T2)
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as 0.0.0.0
+    participant P2 as 255.255.255.255
+    participant P3 as Маршрутизатор 192.168.1.1
+    participant P4 as Клиент 192.168.1.10
+    P1->>P2: 1. DHCP - DHCP Discover - Transaction ID 0x3903f326
+    P3->>P4: 2. DHCP - DHCP Offer - Transaction ID 0x3903f326
+    P1->>P2: 3. DHCP - DHCP Request - Transaction ID 0x3903f326
+    P3->>P4: 4. DHCP - DHCP ACK - Transaction ID 0x3903f326
+    P4->>P3: 5. DHCP - DHCP Request - Transaction ID 0x7a1c22e5
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 6 пакетов; ниже приведены пакеты 1–5 (пакет 6 — подтверждение продления аренды).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 0.0.0.0 | 255.255.255.255 | DHCP | DHCP Discover - Transaction ID 0x3903f326 | 342 B |
-| 2 | 0.004s | 192.168.1.1 | 192.168.1.10 | DHCP | DHCP Offer - Transaction ID 0x3903f326 | 342 B |
-| 3 | 0.006s | 0.0.0.0 | 255.255.255.255 | DHCP | DHCP Request - Transaction ID 0x3903f326 | 364 B |
-| 4 | 0.009s | 192.168.1.1 | 192.168.1.10 | DHCP | DHCP ACK - Transaction ID 0x3903f326 | 342 B |
-| 5 | 43200.000s | 192.168.1.10 | 192.168.1.1 | DHCP | DHCP Request - Transaction ID 0x7a1c22e5 | 352 B |
+| 1 | 0.000s | `0.0.0.0` | `255.255.255.255` | DHCP | DHCP Discover - Transaction ID 0x3903f326 | 342 B |
+| 2 | 0.004s | `192.168.1.1` | `192.168.1.10` | DHCP | DHCP Offer - Transaction ID 0x3903f326 | 342 B |
+| 3 | 0.006s | `0.0.0.0` | `255.255.255.255` | DHCP | DHCP Request - Transaction ID 0x3903f326 | 364 B |
+| 4 | 0.009s | `192.168.1.1` | `192.168.1.10` | DHCP | DHCP ACK - Transaction ID 0x3903f326 | 342 B |
+| 5 | 43200.000s | `192.168.1.10` | `192.168.1.1` | DHCP | DHCP Request - Transaction ID 0x7a1c22e5 | 352 B |
 
 ## Связанные протоколы
 

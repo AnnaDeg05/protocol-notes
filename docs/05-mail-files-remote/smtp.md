@@ -83,43 +83,80 @@ MAIL FROM и RCPT TO — это конверт: отправитель и пол
 - Сообщение: 1316 байт (подписано)
 - Результат: `250 Ok: queued`
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as 203.0.113.25
+    participant P3 as DNS-резолвер 8.8.8.8
+    participant P4 as 198.51.100.25
+    P1->>P2: 1. TCP - 52900 → 465 [SYN] Seq=0
+    P2->>P1: 2. TCP - 465 → 52900 [SYN, ACK] Seq=0 Ack=1
+    P1->>P2: 3. TCP - 52900 → 465 [ACK] Seq=1 Ack=1
+    P1->>P2: 4. TLSv1.3 - Client Hello (SNI=smtp.example.com)
+    P2->>P1: 5. TLSv1.3 - Server Hello + зашифрованное рукопожатие, 2 сегмента
+    P1->>P2: 6. TLSv1.3 - Change Cipher Spec, Finished (зашифровано)
+    P2->>P1: 7. SMTP (TLS) - 220 smtp.example.com ESMTP Postfix
+    P1->>P2: 8. SMTP (TLS) - EHLO alice-laptop
+    P2->>P1: 9. SMTP (TLS) - 250 возможности (PIPELINING, SIZE, AUTH …)
+    P1->>P2: 10. SMTP (TLS) - AUTH PLAIN (учётные данные)
+    P2->>P1: 11. SMTP (TLS) - 235 2.7.0 Authentication successful
+    P1->>P2: 12. SMTP (TLS) - MAIL FROM, RCPT TO, DATA (конвейером)
+    P2->>P1: 13. SMTP (TLS) - 250 Ok, 250 Ok, 354 End data with <CR><LF>.<CR><LF>
+    P1->>P2: 14. SMTP (TLS) - Письмо (316 байт), затем «.»
+    P2->>P1: 15. SMTP (TLS) - 250 2.0.0 Ok: queued as 4A1F2C3D9E
+    P2->>P3: 16. DNS - Standard query MX example.org
+    P3->>P2: 17. DNS - Standard query response MX 10 mx.example.org
+    P2->>P3: 18. DNS - Standard query A mx.example.org
+    P3->>P2: 19. DNS - Standard query response A 198.51.100.25
+    P2->>P4: 20. TCP - 41522 → 25 [SYN] Seq=0
+    P4->>P2: 21. TCP - 25 → 41522 [SYN, ACK] Seq=0 Ack=1
+    P2->>P4: 22. TCP - 41522 → 25 [ACK] Seq=1 Ack=1
+    P4->>P2: 23. SMTP - 220 mx.example.org ESMTP Postfix
+    P2->>P4: 24. SMTP - EHLO smtp.example.com
+    P4->>P2: 25. SMTP - 250 возможности (PIPELINING, STARTTLS …)
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 36 пакетов; ниже приведены пакеты 1–31 (пакеты 32–36 — завершение передачи письма серверу Bob).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 203.0.113.25 | TCP | 52900 → 465 [SYN] Seq=0 | 66 B |
-| 2 | 0.015s | 203.0.113.25 | 192.168.1.10 | TCP | 465 → 52900 [SYN, ACK] Seq=0 Ack=1 | 66 B |
-| 3 | 0.030s | 192.168.1.10 | 203.0.113.25 | TCP | 52900 → 465 [ACK] Seq=1 Ack=1 | 60 B |
-| 4 | 0.030s | 192.168.1.10 | 203.0.113.25 | TLSv1.3 | Client Hello (SNI=smtp.example.com) | 571 B |
-| 5 | 0.045s | 203.0.113.25 | 192.168.1.10 | TLSv1.3 | Server Hello + зашифрованное рукопожатие, 2 сегмента | 2.9 KB |
-| 6 | 0.062s | 192.168.1.10 | 203.0.113.25 | TLSv1.3 | Change Cipher Spec, Finished (зашифровано) | 118 B |
-| 7 | 0.077s | 203.0.113.25 | 192.168.1.10 | SMTP (TLS) | 220 smtp.example.com ESMTP Postfix | 112 B |
-| 8 | 0.092s | 192.168.1.10 | 203.0.113.25 | SMTP (TLS) | EHLO alice-laptop | 95 B |
-| 9 | 0.107s | 203.0.113.25 | 192.168.1.10 | SMTP (TLS) | 250 возможности (PIPELINING, SIZE, AUTH …) | 208 B |
-| 10 | 0.122s | 192.168.1.10 | 203.0.113.25 | SMTP (TLS) | AUTH PLAIN (учётные данные) | 109 B |
-| 11 | 0.137s | 203.0.113.25 | 192.168.1.10 | SMTP (TLS) | 235 2.7.0 Authentication successful | 113 B |
-| 12 | 0.152s | 192.168.1.10 | 203.0.113.25 | SMTP (TLS) | MAIL FROM, RCPT TO, DATA (конвейером) | 140 B |
-| 13 | 0.167s | 203.0.113.25 | 192.168.1.10 | SMTP (TLS) | 250 Ok, 250 Ok, 354 End data with <CR><LF>.<CR><LF> | 141 B |
-| 14 | 0.182s | 192.168.1.10 | 203.0.113.25 | SMTP (TLS) | Письмо (316 байт), затем «.» | 395 B |
-| 15 | 0.200s | 203.0.113.25 | 192.168.1.10 | SMTP (TLS) | 250 2.0.0 Ok: queued as 4A1F2C3D9E | 112 B |
-| 16 | 0.205s | 203.0.113.25 | 8.8.8.8 | DNS | Standard query MX example.org | 82 B |
-| 17 | 0.210s | 8.8.8.8 | 203.0.113.25 | DNS | Standard query response MX 10 mx.example.org | 101 B |
-| 18 | 0.215s | 203.0.113.25 | 8.8.8.8 | DNS | Standard query A mx.example.org | 85 B |
-| 19 | 0.220s | 8.8.8.8 | 203.0.113.25 | DNS | Standard query response A 198.51.100.25 | 101 B |
-| 20 | 0.225s | 203.0.113.25 | 198.51.100.25 | TCP | 41522 → 25 [SYN] Seq=0 | 74 B |
-| 21 | 0.245s | 198.51.100.25 | 203.0.113.25 | TCP | 25 → 41522 [SYN, ACK] Seq=0 Ack=1 | 74 B |
-| 22 | 0.265s | 203.0.113.25 | 198.51.100.25 | TCP | 41522 → 25 [ACK] Seq=1 Ack=1 | 66 B |
-| 23 | 0.285s | 198.51.100.25 | 203.0.113.25 | SMTP | 220 mx.example.org ESMTP Postfix | 100 B |
-| 24 | 0.305s | 203.0.113.25 | 198.51.100.25 | SMTP | EHLO smtp.example.com | 89 B |
-| 25 | 0.325s | 198.51.100.25 | 203.0.113.25 | SMTP | 250 возможности (PIPELINING, STARTTLS …) | 188 B |
-| 26 | 0.345s | 203.0.113.25 | 198.51.100.25 | SMTP | STARTTLS | 76 B |
-| 27 | 0.365s | 198.51.100.25 | 203.0.113.25 | SMTP | 220 2.0.0 Ready to start TLS | 96 B |
-| 28 | 0.385s | 203.0.113.25 | 198.51.100.25 | TLSv1.3 | Client Hello (SNI=mx.example.org) | 583 B |
-| 29 | 0.405s | 198.51.100.25 | 203.0.113.25 | TLSv1.3 | Server Hello + зашифрованное рукопожатие, 2 сегмента | 2.9 KB |
-| 30 | 0.427s | 203.0.113.25 | 198.51.100.25 | TLSv1.3 | Change Cipher Spec, Finished (зашифровано) | 130 B |
-| 31 | 0.427s | 203.0.113.25 | 198.51.100.25 | SMTP (TLS) | EHLO smtp.example.com | 111 B |
+| 1 | 0.000s | `192.168.1.10` | `203.0.113.25` | TCP | 52900 → 465 [SYN] Seq=0 | 66 B |
+| 2 | 0.015s | `203.0.113.25` | `192.168.1.10` | TCP | 465 → 52900 [SYN, ACK] Seq=0 Ack=1 | 66 B |
+| 3 | 0.030s | `192.168.1.10` | `203.0.113.25` | TCP | 52900 → 465 [ACK] Seq=1 Ack=1 | 60 B |
+| 4 | 0.030s | `192.168.1.10` | `203.0.113.25` | TLSv1.3 | Client Hello (SNI=`smtp.example.com`) | 571 B |
+| 5 | 0.045s | `203.0.113.25` | `192.168.1.10` | TLSv1.3 | Server Hello + зашифрованное рукопожатие, 2 сегмента | 2.9 KB |
+| 6 | 0.062s | `192.168.1.10` | `203.0.113.25` | TLSv1.3 | Change Cipher Spec, Finished (зашифровано) | 118 B |
+| 7 | 0.077s | `203.0.113.25` | `192.168.1.10` | SMTP (TLS) | 220 `smtp.example.com` ESMTP Postfix | 112 B |
+| 8 | 0.092s | `192.168.1.10` | `203.0.113.25` | SMTP (TLS) | EHLO alice-laptop | 95 B |
+| 9 | 0.107s | `203.0.113.25` | `192.168.1.10` | SMTP (TLS) | 250 возможности (PIPELINING, SIZE, AUTH …) | 208 B |
+| 10 | 0.122s | `192.168.1.10` | `203.0.113.25` | SMTP (TLS) | AUTH PLAIN (учётные данные) | 109 B |
+| 11 | 0.137s | `203.0.113.25` | `192.168.1.10` | SMTP (TLS) | 235 2.7.0 Authentication successful | 113 B |
+| 12 | 0.152s | `192.168.1.10` | `203.0.113.25` | SMTP (TLS) | MAIL FROM, RCPT TO, DATA (конвейером) | 140 B |
+| 13 | 0.167s | `203.0.113.25` | `192.168.1.10` | SMTP (TLS) | 250 Ok, 250 Ok, 354 End data with <CR><LF>.<CR><LF> | 141 B |
+| 14 | 0.182s | `192.168.1.10` | `203.0.113.25` | SMTP (TLS) | Письмо (316 байт), затем «.» | 395 B |
+| 15 | 0.200s | `203.0.113.25` | `192.168.1.10` | SMTP (TLS) | 250 2.0.0 Ok: queued as 4A1F2C3D9E | 112 B |
+| 16 | 0.205s | `203.0.113.25` | `8.8.8.8` | DNS | Standard query MX `example.org` | 82 B |
+| 17 | 0.210s | `8.8.8.8` | `203.0.113.25` | DNS | Standard query response MX 10 `mx.example.org` | 101 B |
+| 18 | 0.215s | `203.0.113.25` | `8.8.8.8` | DNS | Standard query A `mx.example.org` | 85 B |
+| 19 | 0.220s | `8.8.8.8` | `203.0.113.25` | DNS | Standard query response A `198.51.100.25` | 101 B |
+| 20 | 0.225s | `203.0.113.25` | `198.51.100.25` | TCP | 41522 → 25 [SYN] Seq=0 | 74 B |
+| 21 | 0.245s | `198.51.100.25` | `203.0.113.25` | TCP | 25 → 41522 [SYN, ACK] Seq=0 Ack=1 | 74 B |
+| 22 | 0.265s | `203.0.113.25` | `198.51.100.25` | TCP | 41522 → 25 [ACK] Seq=1 Ack=1 | 66 B |
+| 23 | 0.285s | `198.51.100.25` | `203.0.113.25` | SMTP | 220 `mx.example.org` ESMTP Postfix | 100 B |
+| 24 | 0.305s | `203.0.113.25` | `198.51.100.25` | SMTP | EHLO `smtp.example.com` | 89 B |
+| 25 | 0.325s | `198.51.100.25` | `203.0.113.25` | SMTP | 250 возможности (PIPELINING, STARTTLS …) | 188 B |
+| 26 | 0.345s | `203.0.113.25` | `198.51.100.25` | SMTP | STARTTLS | 76 B |
+| 27 | 0.365s | `198.51.100.25` | `203.0.113.25` | SMTP | 220 2.0.0 Ready to start TLS | 96 B |
+| 28 | 0.385s | `203.0.113.25` | `198.51.100.25` | TLSv1.3 | Client Hello (SNI=`mx.example.org`) | 583 B |
+| 29 | 0.405s | `198.51.100.25` | `203.0.113.25` | TLSv1.3 | Server Hello + зашифрованное рукопожатие, 2 сегмента | 2.9 KB |
+| 30 | 0.427s | `203.0.113.25` | `198.51.100.25` | TLSv1.3 | Change Cipher Spec, Finished (зашифровано) | 130 B |
+| 31 | 0.427s | `203.0.113.25` | `198.51.100.25` | SMTP (TLS) | EHLO `smtp.example.com` | 111 B |
 
 ## Связанные протоколы
 

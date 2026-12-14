@@ -84,30 +84,59 @@ Bob кладёт трубку: его телефон отправляет BYE ч
 - Ответ: 200 OK
 - Затем: RTP больше нет
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as 203.0.113.50
+    participant P3 as Собеседник 198.51.100.200
+    P1->>P2: 1. SIP - Request: REGISTER sip:example.net
+    P2->>P1: 2. SIP - Status: 401 Unauthorized
+    P1->>P2: 3. SIP - Request: REGISTER sip:example.net
+    P2->>P1: 4. SIP - Status: 200 OK (REGISTER)
+    P1->>P2: 5. SIP/SDP - Request: INVITE sip:bob@example.net
+    P2->>P1: 6. SIP - Status: 100 Trying
+    P2->>P3: 7. SIP/SDP - Request: INVITE sip:bob@192.168.0.23:5060
+    P3->>P2: 8. SIP - Status: 180 Ringing
+    P2->>P1: 9. SIP - Status: 180 Ringing
+    P3->>P2: 10. SIP/SDP - Status: 200 OK (INVITE)
+    P2->>P1: 11. SIP/SDP - Status: 200 OK (INVITE)
+    P1->>P2: 12. SIP - Request: ACK sip:bob@192.168.0.23:5060
+    P2->>P3: 13. SIP - Request: ACK sip:bob@192.168.0.23:5060
+    P1->>P2: 14. RTP - PT=ITU-T G.711 PCMU, SSRC=0x3A9F12C4, Seq=11203, Time=54720
+    P2->>P3: 15. RTP - PT=ITU-T G.711 PCMU, SSRC=0x3A9F12C4, Seq=11203, Time=54720
+    P3->>P2: 16. RTP - PT=ITU-T G.711 PCMU, SSRC=0x77D0E95B, Seq=30871, Time=913600
+    P2->>P1: 17. RTP - PT=ITU-T G.711 PCMU, SSRC=0x77D0E95B, Seq=30871, Time=913600
+    P3->>P2: 18. SIP - Request: BYE sip:alice@192.168.1.10:5060
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 21 пакет; ниже приведены пакеты 1–18 (пакеты 19–21 — подтверждение отбоя и завершение).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 203.0.113.50 | SIP | Request: REGISTER sip:example.net | 349 B |
-| 2 | 0.021s | 203.0.113.50 | 192.168.1.10 | SIP | Status: 401 Unauthorized | 395 B |
-| 3 | 0.042s | 192.168.1.10 | 203.0.113.50 | SIP | Request: REGISTER sip:example.net | 534 B |
-| 4 | 0.063s | 203.0.113.50 | 192.168.1.10 | SIP | Status: 200 OK (REGISTER) | 347 B |
-| 5 | 2.500s | 192.168.1.10 | 203.0.113.50 | SIP/SDP | Request: INVITE sip:bob@example.net | 539 B |
-| 6 | 2.521s | 203.0.113.50 | 192.168.1.10 | SIP | Status: 100 Trying | 294 B |
-| 7 | 2.521s | 203.0.113.50 | 198.51.100.200 | SIP/SDP | Request: INVITE sip:bob@192.168.0.23:5060 | 658 B |
-| 8 | 2.560s | 198.51.100.200 | 203.0.113.50 | SIP | Status: 180 Ringing | 428 B |
-| 9 | 2.586s | 203.0.113.50 | 192.168.1.10 | SIP | Status: 180 Ringing | 379 B |
-| 10 | 6.320s | 198.51.100.200 | 203.0.113.50 | SIP/SDP | Status: 200 OK (INVITE) | 619 B |
-| 11 | 6.346s | 203.0.113.50 | 192.168.1.10 | SIP/SDP | Status: 200 OK (INVITE) | 570 B |
-| 12 | 6.367s | 192.168.1.10 | 203.0.113.50 | SIP | Request: ACK sip:bob@192.168.0.23:5060 | 340 B |
-| 13 | 6.388s | 203.0.113.50 | 198.51.100.200 | SIP | Request: ACK sip:bob@192.168.0.23:5060 | 386 B |
-| 14 | 6.420s | 192.168.1.10 | 203.0.113.50 | RTP | PT=ITU-T G.711 PCMU, SSRC=0x3A9F12C4, Seq=11203, Time=54720 | 214 B |
-| 15 | 6.441s | 203.0.113.50 | 198.51.100.200 | RTP | PT=ITU-T G.711 PCMU, SSRC=0x3A9F12C4, Seq=11203, Time=54720 | 214 B |
-| 16 | 6.470s | 198.51.100.200 | 203.0.113.50 | RTP | PT=ITU-T G.711 PCMU, SSRC=0x77D0E95B, Seq=30871, Time=913600 | 214 B |
-| 17 | 6.496s | 203.0.113.50 | 192.168.1.10 | RTP | PT=ITU-T G.711 PCMU, SSRC=0x77D0E95B, Seq=30871, Time=913600 | 214 B |
-| 18 | 9.800s | 198.51.100.200 | 203.0.113.50 | SIP | Request: BYE sip:alice@192.168.1.10:5060 | 342 B |
+| 1 | 0.000s | `192.168.1.10` | `203.0.113.50` | SIP | Request: REGISTER sip:`example.net` | 349 B |
+| 2 | 0.021s | `203.0.113.50` | `192.168.1.10` | SIP | Status: 401 Unauthorized | 395 B |
+| 3 | 0.042s | `192.168.1.10` | `203.0.113.50` | SIP | Request: REGISTER sip:`example.net` | 534 B |
+| 4 | 0.063s | `203.0.113.50` | `192.168.1.10` | SIP | Status: 200 OK (REGISTER) | 347 B |
+| 5 | 2.500s | `192.168.1.10` | `203.0.113.50` | SIP/SDP | Request: INVITE sip:bob@`example.net` | 539 B |
+| 6 | 2.521s | `203.0.113.50` | `192.168.1.10` | SIP | Status: 100 Trying | 294 B |
+| 7 | 2.521s | `203.0.113.50` | `198.51.100.200` | SIP/SDP | Request: INVITE sip:bob@`192.168.0.23:5060` | 658 B |
+| 8 | 2.560s | `198.51.100.200` | `203.0.113.50` | SIP | Status: 180 Ringing | 428 B |
+| 9 | 2.586s | `203.0.113.50` | `192.168.1.10` | SIP | Status: 180 Ringing | 379 B |
+| 10 | 6.320s | `198.51.100.200` | `203.0.113.50` | SIP/SDP | Status: 200 OK (INVITE) | 619 B |
+| 11 | 6.346s | `203.0.113.50` | `192.168.1.10` | SIP/SDP | Status: 200 OK (INVITE) | 570 B |
+| 12 | 6.367s | `192.168.1.10` | `203.0.113.50` | SIP | Request: ACK sip:bob@`192.168.0.23:5060` | 340 B |
+| 13 | 6.388s | `203.0.113.50` | `198.51.100.200` | SIP | Request: ACK sip:bob@`192.168.0.23:5060` | 386 B |
+| 14 | 6.420s | `192.168.1.10` | `203.0.113.50` | RTP | PT=ITU-T G.711 PCMU, SSRC=0x3A9F12C4, Seq=11203, Time=54720 | 214 B |
+| 15 | 6.441s | `203.0.113.50` | `198.51.100.200` | RTP | PT=ITU-T G.711 PCMU, SSRC=0x3A9F12C4, Seq=11203, Time=54720 | 214 B |
+| 16 | 6.470s | `198.51.100.200` | `203.0.113.50` | RTP | PT=ITU-T G.711 PCMU, SSRC=0x77D0E95B, Seq=30871, Time=913600 | 214 B |
+| 17 | 6.496s | `203.0.113.50` | `192.168.1.10` | RTP | PT=ITU-T G.711 PCMU, SSRC=0x77D0E95B, Seq=30871, Time=913600 | 214 B |
+| 18 | 9.800s | `198.51.100.200` | `203.0.113.50` | SIP | Request: BYE sip:alice@`192.168.1.10:5060` | 342 B |
 
 ## Связанные протоколы
 

@@ -42,7 +42,7 @@ DNS превращает имена вроде `www.example.com` в IP-адре�
 - Пакеты шага: № 2–3
 
 ### Шаг 3. Сервер TLD .com
-*Указывает путь к example.com.*
+*Указывает путь к `example.com`.*
 
 Резолвер спрашивает один из серверов `.com`. Они тоже не хранят адреса всех сайтов, но знают, какие серверы имён использует каждый домен `.com`, поэтому этот ответ — ещё одна отсылка с приложенными адресами этих серверов (glue).
 
@@ -71,18 +71,39 @@ DNS превращает имена вроде `www.example.com` в IP-адре�
 - Флаги: RD, RA (рекурсия доступна)
 - Кэширует: резолвер и ноутбук
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as DNS-резолвер 8.8.8.8
+    participant P3 as Корневой сервер 198.41.0.4
+    participant P4 as Сервер TLD .com 192.5.6.30
+    participant P5 as Авторитетный сервер 198.51.100.53
+    P1->>P2: 1. DNS - Standard query A www.example.com
+    P2->>P3: 2. DNS - Standard query A www.example.com
+    P3->>P2: 3. DNS - Отсылка: com. NS ×13 (с glue)
+    P2->>P4: 4. DNS - Standard query A www.example.com
+    P4->>P2: 5. DNS - Отсылка: example.com. NS ×2 (с glue)
+    P2->>P5: 6. DNS - Standard query A www.example.com
+    P5->>P2: 7. DNS - Ответ A 203.0.113.10 (авторитетный)
+    P2->>P1: 8. DNS - Standard query response A 203.0.113.10
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 8.8.8.8 | DNS | Standard query A www.example.com | 75 B |
-| 2 | 0.012s | 8.8.8.8 | 198.41.0.4 | DNS | Standard query A www.example.com | 86 B |
-| 3 | 0.017s | 198.41.0.4 | 8.8.8.8 | DNS | Отсылка: com. NS ×13 (с glue) | 882 B |
-| 4 | 0.022s | 8.8.8.8 | 192.5.6.30 | DNS | Standard query A www.example.com | 86 B |
-| 5 | 0.032s | 192.5.6.30 | 8.8.8.8 | DNS | Отсылка: example.com. NS ×2 (с glue) | 154 B |
-| 6 | 0.042s | 8.8.8.8 | 198.51.100.53 | DNS | Standard query A www.example.com | 86 B |
-| 7 | 0.062s | 198.51.100.53 | 8.8.8.8 | DNS | Ответ A 203.0.113.10 (авторитетный) | 102 B |
-| 8 | 0.082s | 8.8.8.8 | 192.168.1.10 | DNS | Standard query response A 203.0.113.10 | 91 B |
+| 1 | 0.000s | `192.168.1.10` | `8.8.8.8` | DNS | Standard query A `www.example.com` | 75 B |
+| 2 | 0.012s | `8.8.8.8` | `198.41.0.4` | DNS | Standard query A `www.example.com` | 86 B |
+| 3 | 0.017s | `198.41.0.4` | `8.8.8.8` | DNS | Отсылка: com. NS ×13 (с glue) | 882 B |
+| 4 | 0.022s | `8.8.8.8` | `192.5.6.30` | DNS | Standard query A `www.example.com` | 86 B |
+| 5 | 0.032s | `192.5.6.30` | `8.8.8.8` | DNS | Отсылка: `example.com`. NS ×2 (с glue) | 154 B |
+| 6 | 0.042s | `8.8.8.8` | `198.51.100.53` | DNS | Standard query A `www.example.com` | 86 B |
+| 7 | 0.062s | `198.51.100.53` | `8.8.8.8` | DNS | Ответ A `203.0.113.10` (авторитетный) | 102 B |
+| 8 | 0.082s | `8.8.8.8` | `192.168.1.10` | DNS | Standard query response A `203.0.113.10` | 91 B |
 
 ## Связанные протоколы
 

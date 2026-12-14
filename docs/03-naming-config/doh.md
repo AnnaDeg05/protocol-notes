@@ -32,7 +32,7 @@
 - Пакеты шага: № 1–2
 
 ### Шаг 2. Соединение HTTPS
-*TCP и TLS к dns.google.*
+*TCP и TLS к `dns.google`.*
 
 С включённым DNS over HTTPS браузер вместо этого открывает HTTPS-соединение с резолвером: TCP на порт 443 и рукопожатие TLS для `dns.google`. Он держит это соединение открытым и отправляет по нему каждый запрос.
 
@@ -71,20 +71,40 @@
 - Затем видно: IP сайта, возможно, имя
 - Альтернатива: DNS over TLS (порт 853)
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as DNS-резолвер 8.8.8.8
+    P1->>P2: 1. DNS - Standard query A www.example.com
+    P2->>P1: 2. DNS - Standard query response A 203.0.113.10
+    P1->>P2: 3. TCP - 52420 → 443 [SYN] Seq=0
+    P2->>P1: 4. TCP - 443 → 52420 [SYN, ACK] Seq=0 Ack=1
+    P1->>P2: 5. TCP - 52420 → 443 [ACK] Seq=1 Ack=1
+    P1->>P2: 6. TLSv1.3 - Client Hello (SNI=dns.google)
+    P2->>P1: 7. TLSv1.3 - Server Hello + зашифрованное рукопожатие, 2 сегмента
+    P1->>P2: 8. TLSv1.3 - Change Cipher Spec, Finished (зашифровано)
+    P1->>P2: 9. TLSv1.3 - Application Data (HTTP/2: DNS-запрос)
+    P2->>P1: 10. TLSv1.3 - Application Data (HTTP/2: DNS-ответ)
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 8.8.8.8 | DNS | Standard query A www.example.com | 75 B |
-| 2 | 0.012s | 8.8.8.8 | 192.168.1.10 | DNS | Standard query response A 203.0.113.10 | 91 B |
-| 3 | 1.000s | 192.168.1.10 | 8.8.8.8 | TCP | 52420 → 443 [SYN] Seq=0 | 66 B |
-| 4 | 1.012s | 8.8.8.8 | 192.168.1.10 | TCP | 443 → 52420 [SYN, ACK] Seq=0 Ack=1 | 66 B |
-| 5 | 1.024s | 192.168.1.10 | 8.8.8.8 | TCP | 52420 → 443 [ACK] Seq=1 Ack=1 | 60 B |
-| 6 | 1.024s | 192.168.1.10 | 8.8.8.8 | TLSv1.3 | Client Hello (SNI=dns.google) | 571 B |
-| 7 | 1.036s | 8.8.8.8 | 192.168.1.10 | TLSv1.3 | Server Hello + зашифрованное рукопожатие, 2 сегмента | 2.9 KB |
-| 8 | 1.048s | 192.168.1.10 | 8.8.8.8 | TLSv1.3 | Change Cipher Spec, Finished (зашифровано) | 118 B |
-| 9 | 1.048s | 192.168.1.10 | 8.8.8.8 | TLSv1.3 | Application Data (HTTP/2: DNS-запрос) | 219 B |
-| 10 | 1.061s | 8.8.8.8 | 192.168.1.10 | TLSv1.3 | Application Data (HTTP/2: DNS-ответ) | 200 B |
+| 1 | 0.000s | `192.168.1.10` | `8.8.8.8` | DNS | Standard query A `www.example.com` | 75 B |
+| 2 | 0.012s | `8.8.8.8` | `192.168.1.10` | DNS | Standard query response A `203.0.113.10` | 91 B |
+| 3 | 1.000s | `192.168.1.10` | `8.8.8.8` | TCP | 52420 → 443 [SYN] Seq=0 | 66 B |
+| 4 | 1.012s | `8.8.8.8` | `192.168.1.10` | TCP | 443 → 52420 [SYN, ACK] Seq=0 Ack=1 | 66 B |
+| 5 | 1.024s | `192.168.1.10` | `8.8.8.8` | TCP | 52420 → 443 [ACK] Seq=1 Ack=1 | 60 B |
+| 6 | 1.024s | `192.168.1.10` | `8.8.8.8` | TLSv1.3 | Client Hello (SNI=`dns.google`) | 571 B |
+| 7 | 1.036s | `8.8.8.8` | `192.168.1.10` | TLSv1.3 | Server Hello + зашифрованное рукопожатие, 2 сегмента | 2.9 KB |
+| 8 | 1.048s | `192.168.1.10` | `8.8.8.8` | TLSv1.3 | Change Cipher Spec, Finished (зашифровано) | 118 B |
+| 9 | 1.048s | `192.168.1.10` | `8.8.8.8` | TLSv1.3 | Application Data (HTTP/2: DNS-запрос) | 219 B |
+| 10 | 1.061s | `8.8.8.8` | `192.168.1.10` | TLSv1.3 | Application Data (HTTP/2: DNS-ответ) | 200 B |
 
 ## Связанные протоколы
 

@@ -69,7 +69,7 @@
 
 - Ключ .com: поручился корень
 - Ключ корня: встроен (якорь доверия)
-- Цепочка: корень → .com → example.com
+- Цепочка: корень → .com → `example.com`
 
 ### Шаг 6. Проверенный ответ
 *С флагом AD.*
@@ -80,19 +80,38 @@
 - Флаг: AD (проверенные данные)
 - Неверная подпись: SERVFAIL, без адреса
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as Клиент 192.168.1.10
+    participant P2 as DNS-резолвер 8.8.8.8
+    participant P3 as Авторитетный сервер 198.51.100.53
+    participant P4 as Сервер TLD .com 192.5.6.30
+    P1->>P2: 1. DNS - Standard query A www.example.com
+    P2->>P3: 2. DNS - Standard query A www.example.com OPT
+    P3->>P2: 3. DNS - Standard query response A 203.0.113.10 RRSIG
+    P2->>P3: 4. DNS - Standard query DNSKEY example.com OPT
+    P3->>P2: 5. DNS - Standard query response DNSKEY DNSKEY RRSIG
+    P2->>P4: 6. DNS - Standard query DS example.com OPT
+    P4->>P2: 7. DNS - Standard query response DS RRSIG
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 8 пакетов; ниже приведены пакеты 1–7 (пакет 8 — завершающий ответ резолвера ноутбуку).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000s | 192.168.1.10 | 8.8.8.8 | DNS | Standard query A www.example.com | 75 B |
-| 2 | 0.013s | 8.8.8.8 | 198.51.100.53 | DNS | Standard query A www.example.com OPT | 86 B |
-| 3 | 0.033s | 198.51.100.53 | 8.8.8.8 | DNS | Standard query response A 203.0.113.10 RRSIG | 209 B |
-| 4 | 0.054s | 8.8.8.8 | 198.51.100.53 | DNS | Standard query DNSKEY example.com OPT | 82 B |
-| 5 | 0.074s | 198.51.100.53 | 8.8.8.8 | DNS | Standard query response DNSKEY DNSKEY RRSIG | 349 B |
-| 6 | 0.095s | 8.8.8.8 | 192.5.6.30 | DNS | Standard query DS example.com OPT | 82 B |
-| 7 | 0.110s | 192.5.6.30 | 8.8.8.8 | DNS | Standard query response DS RRSIG | 229 B |
+| 1 | 0.000s | `192.168.1.10` | `8.8.8.8` | DNS | Standard query A `www.example.com` | 75 B |
+| 2 | 0.013s | `8.8.8.8` | `198.51.100.53` | DNS | Standard query A `www.example.com` OPT | 86 B |
+| 3 | 0.033s | `198.51.100.53` | `8.8.8.8` | DNS | Standard query response A `203.0.113.10` RRSIG | 209 B |
+| 4 | 0.054s | `8.8.8.8` | `198.51.100.53` | DNS | Standard query DNSKEY `example.com` OPT | 82 B |
+| 5 | 0.074s | `198.51.100.53` | `8.8.8.8` | DNS | Standard query response DNSKEY DNSKEY RRSIG | 349 B |
+| 6 | 0.095s | `8.8.8.8` | `192.5.6.30` | DNS | Standard query DS `example.com` OPT | 82 B |
+| 7 | 0.110s | `192.5.6.30` | `8.8.8.8` | DNS | Standard query response DS RRSIG | 229 B |
 
 ## Связанные протоколы
 

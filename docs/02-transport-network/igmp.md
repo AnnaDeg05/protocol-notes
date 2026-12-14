@@ -83,32 +83,68 @@
 - Маршрутизатор спрашивает: только про эту группу
 - Канал: остаётся, потому что приставка ответила
 
+## Диаграмма обмена
+
+```mermaid
+sequenceDiagram
+    participant P1 as 192.168.1.30
+    participant P2 as 233.252.0.1
+    participant P3 as Маршрутизатор (NAT) 198.51.100.7
+    participant P4 as 203.0.113.80
+    participant P5 as Клиент 192.168.1.10
+    participant P6 as Маршрутизатор 192.168.1.1
+    participant P7 as 224.0.0.1
+    participant P8 as 224.0.0.2
+    P1->>P2: 1. IGMPv2 - Membership Report group 233.252.0.1
+    P1->>P2: 2. IGMPv2 - Membership Report group 233.252.0.1
+    P3->>P2: 3. IGMPv2 - Membership Report group 233.252.0.1
+    P4->>P2: 4. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P4->>P2: 5. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P4->>P2: 6. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P5->>P2: 7. IGMPv2 - Membership Report group 233.252.0.1
+    P5->>P2: 8. IGMPv2 - Membership Report group 233.252.0.1
+    P4->>P2: 9. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P4->>P2: 10. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P4->>P2: 11. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P4->>P2: 12. MPEG TS - 5000 → 1234 Len=1316, 7 TS packets (video PID 256)
+    P6->>P7: 13. IGMPv2 - Membership Query, general
+    P6->>P7: 14. IGMPv2 - Membership Query, general
+    P6->>P7: 15. IGMPv2 - Membership Query, general
+    P1->>P2: 16. IGMPv2 - Membership Report group 233.252.0.1
+    P1->>P2: 17. IGMPv2 - Membership Report group 233.252.0.1
+    P5->>P2: 18. IGMPv2 - Membership Report group 233.252.0.1
+    P5->>P2: 19. IGMPv2 - Membership Report group 233.252.0.1
+    P5->>P8: 20. IGMPv2 - Leave Group 233.252.0.1
+```
+
+Диаграмма построена по журналу пакетов ниже; стрелки идут в порядке пакетов.
+
 ## Журнал пакетов
 
 В учебном примере 26 пакетов; ниже приведены пакеты 1–20 (пакеты 21–26 — последующие проверки группы после выхода ноутбука).
 
 | № | Время | Источник | Назначение | Протокол | Информация | Размер |
 |---|---|---|---|---|---|---|
-| 1 | 0.000000s | 192.168.1.30 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 2 | 0.000006s | 192.168.1.30 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 3 | 0.000400s | 198.51.100.7 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 4 | 0.012300s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 5 | 0.014306s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 6 | 0.014318s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 7 | 4.200000s | 192.168.1.10 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 8 | 4.200006s | 192.168.1.10 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 9 | 4.202100s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 10 | 4.204106s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 11 | 4.204118s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 12 | 4.204118s | 203.0.113.80 | 233.252.0.1 | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
-| 13 | 125.600000s | 192.168.1.1 | 224.0.0.1 | IGMPv2 | Membership Query, general | 60 B |
-| 14 | 125.600006s | 192.168.1.1 | 224.0.0.1 | IGMPv2 | Membership Query, general | 60 B |
-| 15 | 125.600006s | 192.168.1.1 | 224.0.0.1 | IGMPv2 | Membership Query, general | 60 B |
-| 16 | 128.930000s | 192.168.1.30 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 17 | 128.930006s | 192.168.1.30 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 18 | 133.410000s | 192.168.1.10 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 19 | 133.410006s | 192.168.1.10 | 233.252.0.1 | IGMPv2 | Membership Report group 233.252.0.1 | 60 B |
-| 20 | 300.500000s | 192.168.1.10 | 224.0.0.2 | IGMPv2 | Leave Group 233.252.0.1 | 60 B |
+| 1 | 0.000000s | `192.168.1.30` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 2 | 0.000006s | `192.168.1.30` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 3 | 0.000400s | `198.51.100.7` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 4 | 0.012300s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 5 | 0.014306s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 6 | 0.014318s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 7 | 4.200000s | `192.168.1.10` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 8 | 4.200006s | `192.168.1.10` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 9 | 4.202100s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 10 | 4.204106s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 11 | 4.204118s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 12 | 4.204118s | `203.0.113.80` | `233.252.0.1` | MPEG TS | 5000 → 1234 Len=1316, 7 TS packets (video PID 256) | 1358 B |
+| 13 | 125.600000s | `192.168.1.1` | `224.0.0.1` | IGMPv2 | Membership Query, general | 60 B |
+| 14 | 125.600006s | `192.168.1.1` | `224.0.0.1` | IGMPv2 | Membership Query, general | 60 B |
+| 15 | 125.600006s | `192.168.1.1` | `224.0.0.1` | IGMPv2 | Membership Query, general | 60 B |
+| 16 | 128.930000s | `192.168.1.30` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 17 | 128.930006s | `192.168.1.30` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 18 | 133.410000s | `192.168.1.10` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 19 | 133.410006s | `192.168.1.10` | `233.252.0.1` | IGMPv2 | Membership Report group `233.252.0.1` | 60 B |
+| 20 | 300.500000s | `192.168.1.10` | `224.0.0.2` | IGMPv2 | Leave Group `233.252.0.1` | 60 B |
 
 ## Связанные протоколы
 

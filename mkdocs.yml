@@ -1,0 +1,59 @@
+site_name: Protocol Notes
+theme:
+  name: material
+markdown_extensions:
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Главная: ../README.md
+  - OSI: 00-osi-model.md
+  - Веб и прокси:
+      - HTTP: 01-web/http.md
+      - HTTPS: 01-web/https.md
+      - WebSocket: 01-web/websocket.md
+      - HTTP Proxy: 01-web/http-proxy.md
+      - Reverse Proxy: 01-web/reverse-proxy.md
+  - Транспорт и сеть:
+      - QUIC: 02-transport-network/quic.md
+      - TCP: 02-transport-network/tcp.md
+      - UDP: 02-transport-network/udp.md
+      - IP: 02-transport-network/ip.md
+      - BGP: 02-transport-network/bgp.md
+      - IPv6: 02-transport-network/ipv6.md
+      - ICMP: 02-transport-network/icmp.md
+      - IGMP: 02-transport-network/igmp.md
+  - Имена, адреса, время:
+      - DNS: 03-naming-config/dns.md
+      - DNS over HTTPS: 03-naming-config/doh.md
+      - DNSSEC: 03-naming-config/dnssec.md
+      - DHCP: 03-naming-config/dhcp.md
+      - NTP: 03-naming-config/ntp.md
+  - Канальный уровень и Wi-Fi:
+      - Ethernet: 04-link-wifi/ethernet.md
+      - PPPoE: 04-link-wifi/pppoe.md
+      - Wi-Fi: 04-link-wifi/wifi.md
+      - WPA3: 04-link-wifi/wpa3.md
+      - RADIUS: 04-link-wifi/radius.md
+      - Captive Portal: 04-link-wifi/captive-portal.md
+  - Почта, файлы, удалённый доступ:
+      - SMTP: 05-mail-files-remote/smtp.md
+      - POP3: 05-mail-files-remote/pop3.md
+      - IMAP: 05-mail-files-remote/imap.md
+      - FTP: 05-mail-files-remote/ftp.md
+      - SMB: 05-mail-files-remote/smb.md
+      - SSH: 05-mail-files-remote/ssh.md
+  - Звонки и видео:
+      - WebRTC: 06-realtime-media/webrtc.md
+      - SIP: 06-realtime-media/sip.md
+      - RTSP: 06-realtime-media/rtsp.md
+      - RTMP: 06-realtime-media/rtmp.md
+  - Шифрование и туннели:
+      - TLS/SSL: 07-security-tunnels/tls.md
+      - SOCKS5: 07-security-tunnels/socks5.md
+      - WireGuard: 07-security-tunnels/wireguard.md
+      - IPsec: 07-security-tunnels/ipsec.md
+  - Промышленные сети:
+      - Modbus: 08-industrial/modbus.md

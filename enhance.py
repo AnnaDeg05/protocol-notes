@@ -2,11 +2,8 @@
 """Оформление заметок: адреса -> код (не кликабельные), диаграммы обмена (Mermaid).
 Запуск из корня репозитория:  python enhance.py
 Скрипт можно запускать повторно: уже обработанное он не трогает."""
-import base64, re, sys, zlib
+import re, sys
 from pathlib import Path
-
-sys.dont_write_bytecode = True
-from enhance_data import SUMMARIES_B64
 
 ROLES = {
     "192.168.1.10": "Клиент", "203.0.113.10": "Сервер", "8.8.8.8": "DNS-резолвер",
@@ -73,39 +70,6 @@ def diagram(text):
     block = "\n".join(out) + "\n"
     return text[:m.start()] + block + text[m.start():]
 
-# Итоги: единый раздел "## Итоги" в каждой заметке.
-# Тексты хранятся в enhance_data.py (сжатый блок) и вставляются, только если раздела ещё нет.
-SUMMARIES_RAW = zlib.decompress(base64.b64decode(SUMMARIES_B64)).decode("utf-8")
-
-def load_summaries():
-    out, key, buf = {}, None, []
-    for ln in SUMMARIES_RAW.strip().splitlines():
-        if ln.startswith("@"):
-            if key:
-                out[key] = "\n".join(buf).strip()
-            key, buf = ln[1:].strip(), []
-        else:
-            buf.append(ln)
-    if key:
-        out[key] = "\n".join(buf).strip()
-    return out
-
-SUMMARIES = load_summaries()
-
-def normalize_summary(text):
-    text = re.sub(r"^## Итоги урока[ \t]*$", "## Итоги", text, flags=re.M)
-    return re.sub(r"(^## Итоги\n\n)\*\*(.+?)\*\*", r"\1\2", text, count=1, flags=re.M)
-
-def add_summary(text, key):
-    body = SUMMARIES.get(key)
-    if not body or re.search(r"^## Итоги", text, re.M):
-        return text
-    for marker in ("## Диаграмма обмена", "## Журнал пакетов", "## Связанные протоколы"):
-        pos = text.find("\n" + marker)
-        if pos != -1:
-            return text[:pos + 1] + "## Итоги\n\n" + body + "\n\n" + text[pos + 1:]
-    return text
-
 def main():
     root = Path("docs")
     if not root.exists():
@@ -113,7 +77,7 @@ def main():
     changed = 0
     for f in sorted(root.rglob("*.md")):
         old = f.read_text(encoding="utf-8")
-        new = fix_addresses(diagram(add_summary(normalize_summary(old), f.stem)))
+        new = fix_addresses(diagram(old))
         if new != old:
             f.write_text(new, encoding="utf-8"); changed += 1
     print("Обработано файлов:", changed)

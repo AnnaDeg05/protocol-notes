@@ -159,3 +159,4 @@ graph LR
 | [WireGuard](docs/07-security-tunnels/wireguard.md) | [UDP](docs/02-transport-network/udp.md), [IP](docs/02-transport-network/ip.md), [IPsec](docs/07-security-tunnels/ipsec.md), [SSH](docs/05-mail-files-remote/ssh.md), [SOCKS5](docs/07-security-tunnels/socks5.md) |
 | [IPsec](docs/07-security-tunnels/ipsec.md) | [IP](docs/02-transport-network/ip.md), [UDP](docs/02-transport-network/udp.md), [WireGuard](docs/07-security-tunnels/wireguard.md), [TLS/SSL](docs/07-security-tunnels/tls.md) |
 | [Modbus](docs/08-industrial/modbus.md) | [TCP](docs/02-transport-network/tcp.md), [IP](docs/02-transport-network/ip.md), [TLS/SSL](docs/07-security-tunnels/tls.md) |
+
